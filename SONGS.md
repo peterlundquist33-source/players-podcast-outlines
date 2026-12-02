@@ -20,6 +20,7 @@ from, not the source of truth.
 | 10 | Enter Sandman | Metallica |
 | 11 | You Give Love a Bad Name | Bon Jovi |
 | 12 | Immigrant Song | Led Zeppelin |
+| 13 | Sabotage | Beastie Boys |
 
 Check this list before filling `C5`. Week 7 reran Week 6's song.
 
@@ -42,7 +43,6 @@ These only land in a specific situation. Don't spend them on a quiet week.
 Rock, in the lane the show already lives in:
 
 - Kickstart My Heart — Mötley Crüe
-- Sabotage — Beastie Boys
 - Bulls on Parade — Rage Against the Machine
 - Blitzkrieg Bop — Ramones (two minutes, all payoff)
 - Seven Nation Army — The White Stripes (stadium chant)

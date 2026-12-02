@@ -59,6 +59,7 @@ OWNERS = {
     "Finding Nico": "Mitchell", "A Slap in the Face": "Isaac",
     "Maye Be Cook'd": "Noah", "Maye, Quit Football": "Noah",
     "Maye Have Downs": "Noah", "I Didn't Hear No Bell": "Noah",
+    "Think I Heard A Bell": "Noah",
     "Taylor Gang": "CJ",
 }
 # Names the sheet still has under an old label.
