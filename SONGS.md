@@ -21,6 +21,7 @@ from, not the source of truth.
 | 11 | You Give Love a Bad Name | Bon Jovi |
 | 12 | Immigrant Song | Led Zeppelin |
 | 13 | Sabotage | Beastie Boys |
+| 14 | Die a Happy Man | Thomas Rhett |
 
 Check this list before filling `C5`. Week 7 reran Week 6's song.
 
