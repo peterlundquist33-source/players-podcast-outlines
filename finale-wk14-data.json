@@ -1,0 +1,1255 @@
+{
+ "season": 2026,
+ "week": 14,
+ "generated": "2026-12-10",
+ "games_left": 6,
+ "sims": 10000,
+ "picks": {
+  "Adam": "Isaac",
+  "Logan": "Grant",
+  "Christian": "CJ",
+  "Leif": "Kaleb",
+  "Mitchell": "Noah",
+  "John": "Peter"
+ },
+ "teams": {
+  "Adam": {
+   "owner": "Adam",
+   "owner_full": "Adam Stockwell",
+   "team": "Uncut Cokerr",
+   "wins": 9,
+   "losses": 4,
+   "record": "9-4",
+   "pf": 1747.3,
+   "pa": 1498.7,
+   "streak": "W2",
+   "proj": 132.3,
+   "optimal_proj": 132.2,
+   "win_prob": 0.68
+  },
+  "Kaleb": {
+   "owner": "Kaleb",
+   "owner_full": "Kaleb Nelson",
+   "team": "PA Dive Your Way",
+   "wins": 9,
+   "losses": 4,
+   "record": "9-4",
+   "pf": 1373.7,
+   "pa": 1321.2,
+   "streak": "W4",
+   "proj": 93.7,
+   "optimal_proj": 108.7,
+   "win_prob": 0.4
+  },
+  "CJ": {
+   "owner": "CJ",
+   "owner_full": "Cj Woda",
+   "team": "Taylor Gang",
+   "wins": 8,
+   "losses": 5,
+   "record": "8-5",
+   "pf": 1478.2,
+   "pa": 1453.7,
+   "streak": "W4",
+   "proj": 121.2,
+   "optimal_proj": 121.0,
+   "win_prob": 0.6
+  },
+  "Leif": {
+   "owner": "Leif",
+   "owner_full": "Leif Engen",
+   "team": "Joey Lunchbox",
+   "wins": 8,
+   "losses": 5,
+   "record": "8-5",
+   "pf": 1454.4,
+   "pa": 1413.3,
+   "streak": "L2",
+   "proj": 111.2,
+   "optimal_proj": 113.8,
+   "win_prob": 0.6
+  },
+  "Christian": {
+   "owner": "Christian",
+   "owner_full": "Christian Massett",
+   "team": "The Aura Farm",
+   "wins": 7,
+   "losses": 6,
+   "record": "7-6",
+   "pf": 1670.4,
+   "pa": 1544.8,
+   "streak": "W2",
+   "proj": 103.8,
+   "optimal_proj": 107.0,
+   "win_prob": 0.4
+  },
+  "John": {
+   "owner": "John",
+   "owner_full": "John Lundquist",
+   "team": "RIPukachu",
+   "wins": 7,
+   "losses": 6,
+   "record": "7-6",
+   "pf": 1641.6,
+   "pa": 1521.6,
+   "streak": "L1",
+   "proj": 94.9,
+   "optimal_proj": 108.1,
+   "win_prob": 0.42
+  },
+  "Logan": {
+   "owner": "Logan",
+   "owner_full": "logan rezac",
+   "team": "Runnin' Rezac",
+   "wins": 6,
+   "losses": 7,
+   "record": "6-7",
+   "pf": 1560.5,
+   "pa": 1636.2,
+   "streak": "W1",
+   "proj": 126.1,
+   "optimal_proj": 126.2,
+   "win_prob": 0.5
+  },
+  "Grant": {
+   "owner": "Grant",
+   "owner_full": "Grant Sawyer",
+   "team": "Amon that inhaler",
+   "wins": 6,
+   "losses": 7,
+   "record": "6-7",
+   "pf": 1498.3,
+   "pa": 1532.8,
+   "streak": "L1",
+   "proj": 126.4,
+   "optimal_proj": 126.3,
+   "win_prob": 0.5
+  },
+  "Peter": {
+   "owner": "Peter",
+   "owner_full": "Peter Lundquist",
+   "team": "The Basement Of KK",
+   "wins": 6,
+   "losses": 7,
+   "record": "6-7",
+   "pf": 1340.8,
+   "pa": 1456.2,
+   "streak": "W1",
+   "proj": 107.7,
+   "optimal_proj": 108.0,
+   "win_prob": 0.58
+  },
+  "Isaac": {
+   "owner": "Isaac",
+   "owner_full": "Isaac Douglas",
+   "team": "A Slap in the Face",
+   "wins": 5,
+   "losses": 8,
+   "record": "5-8",
+   "pf": 1455.9,
+   "pa": 1571.8,
+   "streak": "L4",
+   "proj": 100.0,
+   "optimal_proj": 110.3,
+   "win_prob": 0.32
+  },
+  "Mitchell": {
+   "owner": "Mitchell",
+   "owner_full": "Mitchell Max",
+   "team": "Finding Nico",
+   "wins": 4,
+   "losses": 9,
+   "record": "4-9",
+   "pf": 1538.5,
+   "pa": 1710.2,
+   "streak": "L2",
+   "proj": 108.2,
+   "optimal_proj": 121.2,
+   "win_prob": 0.49
+  },
+  "Noah": {
+   "owner": "Noah",
+   "owner_full": "Noah Thesing",
+   "team": "Think I Heard A Bell",
+   "wins": 3,
+   "losses": 10,
+   "record": "3-10",
+   "pf": 1349.3,
+   "pa": 1448.3,
+   "streak": "L4",
+   "proj": 109.6,
+   "optimal_proj": 112.7,
+   "win_prob": 0.51
+  }
+ },
+ "games": [
+  {
+   "away": "Isaac",
+   "home": "Adam",
+   "away_team": "A Slap in the Face",
+   "home_team": "Uncut Cokerr",
+   "away_proj": 100.0,
+   "home_proj": 132.3,
+   "away_win_prob": 0.32,
+   "home_win_prob": 0.68
+  },
+  {
+   "away": "Grant",
+   "home": "Logan",
+   "away_team": "Amon that inhaler",
+   "home_team": "Runnin' Rezac",
+   "away_proj": 126.4,
+   "home_proj": 126.1,
+   "away_win_prob": 0.5,
+   "home_win_prob": 0.5
+  },
+  {
+   "away": "CJ",
+   "home": "Christian",
+   "away_team": "Taylor Gang",
+   "home_team": "The Aura Farm",
+   "away_proj": 121.2,
+   "home_proj": 103.8,
+   "away_win_prob": 0.6,
+   "home_win_prob": 0.4
+  },
+  {
+   "away": "Kaleb",
+   "home": "Leif",
+   "away_team": "PA Dive Your Way",
+   "home_team": "Joey Lunchbox",
+   "away_proj": 93.7,
+   "home_proj": 111.2,
+   "away_win_prob": 0.4,
+   "home_win_prob": 0.6
+  },
+  {
+   "away": "Noah",
+   "home": "Mitchell",
+   "away_team": "Think I Heard A Bell",
+   "home_team": "Finding Nico",
+   "away_proj": 109.6,
+   "home_proj": 108.2,
+   "away_win_prob": 0.51,
+   "home_win_prob": 0.49
+  },
+  {
+   "away": "John",
+   "home": "Peter",
+   "away_team": "RIPukachu",
+   "home_team": "The Basement Of KK",
+   "away_proj": 94.9,
+   "home_proj": 107.7,
+   "away_win_prob": 0.42,
+   "home_win_prob": 0.58
+  }
+ ],
+ "table": [
+  {
+   "owner": "Adam",
+   "team": "Uncut Cokerr",
+   "wins": 10,
+   "losses": 4,
+   "pf_proj": 1879.6,
+   "seed": 1,
+   "record": "10-4"
+  },
+  {
+   "owner": "Leif",
+   "team": "Joey Lunchbox",
+   "wins": 9,
+   "losses": 5,
+   "pf_proj": 1565.6,
+   "seed": 2,
+   "record": "9-5"
+  },
+  {
+   "owner": "Kaleb",
+   "team": "PA Dive Your Way",
+   "wins": 9,
+   "losses": 5,
+   "pf_proj": 1467.4,
+   "seed": 3,
+   "record": "9-5"
+  },
+  {
+   "owner": "Christian",
+   "team": "The Aura Farm",
+   "wins": 8,
+   "losses": 6,
+   "pf_proj": 1774.2,
+   "seed": 4,
+   "record": "8-6"
+  },
+  {
+   "owner": "John",
+   "team": "RIPukachu",
+   "wins": 8,
+   "losses": 6,
+   "pf_proj": 1736.5,
+   "seed": 5,
+   "record": "8-6"
+  },
+  {
+   "owner": "CJ",
+   "team": "Taylor Gang",
+   "wins": 8,
+   "losses": 6,
+   "pf_proj": 1599.4,
+   "seed": 6,
+   "record": "8-6"
+  },
+  {
+   "owner": "Logan",
+   "team": "Runnin' Rezac",
+   "wins": 7,
+   "losses": 7,
+   "pf_proj": 1686.6,
+   "seed": 7,
+   "record": "7-7"
+  },
+  {
+   "owner": "Grant",
+   "team": "Amon that inhaler",
+   "wins": 6,
+   "losses": 8,
+   "pf_proj": 1624.7,
+   "seed": 8,
+   "record": "6-8"
+  },
+  {
+   "owner": "Peter",
+   "team": "The Basement Of KK",
+   "wins": 6,
+   "losses": 8,
+   "pf_proj": 1448.5,
+   "seed": 9,
+   "record": "6-8"
+  },
+  {
+   "owner": "Mitchell",
+   "team": "Finding Nico",
+   "wins": 5,
+   "losses": 9,
+   "pf_proj": 1646.7,
+   "seed": 10,
+   "record": "5-9"
+  },
+  {
+   "owner": "Isaac",
+   "team": "A Slap in the Face",
+   "wins": 5,
+   "losses": 9,
+   "pf_proj": 1555.9,
+   "seed": 11,
+   "record": "5-9"
+  },
+  {
+   "owner": "Noah",
+   "team": "Think I Heard A Bell",
+   "wins": 3,
+   "losses": 11,
+   "pf_proj": 1458.9,
+   "seed": 12,
+   "record": "3-11"
+  }
+ ],
+ "matchups": [
+  {
+   "slot": "THURSDAY NIGHT GAME",
+   "away": "Amon that inhaler",
+   "home": "Runnin' Rezac",
+   "rosters": [
+    [
+     "AMON THAT INHALER (Grant)",
+     [
+      "Amon-Ra St. Brown \u2014 vs. TEN (Sun noon), 20.2 proj",
+      "Omarion Hampton \u2014 at LV (Sun 3:05), 15.9 proj",
+      "Patrick Mahomes \u2014 at CIN (Sun noon), 17.3 proj"
+     ]
+    ],
+    [
+     "RUNNIN' REZAC (Logan)",
+     [
+      "Justin Jefferson \u2014 at NE (Thu 7:15), 19.8 proj",
+      "Joe Burrow \u2014 vs. KC (Sun noon), 18.6 proj",
+      "Zach Charbonnet \u2014 vs. NYG (Sun 3:25), 17.5 proj"
+     ]
+    ]
+   ],
+   "trend": "This is as even as it gets: Grant's 126.4 projected to Logan's 126.1, a 50/50 coin flip. Both are 6-7 and fighting for the same playoff cutline. Logan's Justin Jefferson tips it off early \u2014 Vikings at Patriots, Thursday night, 19.8 projected \u2014 before Grant's Amon-Ra St. Brown (20.2) answers Sunday. The week's clearest WR1-on-WR1 duel, just split across two different broadcasts.",
+   "h2h": "Grant leads Logan 5-4 all-time.",
+   "away_owner": "Grant",
+   "home_owner": "Logan",
+   "pick": "Logan",
+   "away_proj": 126.4,
+   "home_proj": 126.1,
+   "away_record": "6-7",
+   "home_record": "6-7",
+   "away_win_prob": 0.5,
+   "home_win_prob": 0.5
+  },
+  {
+   "slot": "SUNDAY AFTERNOON GAME",
+   "away": "RIPukachu",
+   "home": "The Basement Of KK",
+   "rosters": [
+    [
+     "RIPUKACHU (John)",
+     [
+      "Caleb Williams \u2014 at MIA (Sun noon, Questionable), 18.8 proj",
+      "Blake Corum \u2014 at SF (Sun 3:25), 17.2 proj",
+      "D'Andre Swift \u2014 at MIA (Sun noon), 15.2 proj"
+     ]
+    ],
+    [
+     "THE BASEMENT OF KK (Peter)",
+     [
+      "Bijan Robinson \u2014 at CLE (Sun noon), 18.0 proj",
+      "Fernando Mendoza \u2014 vs. LAC (Sun 3:05), 18.0 proj",
+      "Brock Bowers \u2014 vs. LAC (Sun 3:05, Questionable), 15.7 proj"
+     ]
+    ]
+   ],
+   "trend": "John is down to seven filled starting slots with Trey McBride on bye at TE and no flex replacement set \u2014 a two-slot deficit nobody else on the board is carrying. Peter's lineup, by contrast, is basically optimal already (107.7 as-set vs. a 108.0 ceiling \u2014 essentially nothing left on the bench). Despite being the league's #12 power team to John's #5, Peter is the actual 58% favorite here \u2014 the only Hot Seat team projected to win this week.",
+   "h2h": "John leads Peter 6-3 all-time.",
+   "away_owner": "John",
+   "home_owner": "Peter",
+   "pick": "John",
+   "away_proj": 94.9,
+   "home_proj": 107.7,
+   "away_record": "7-6",
+   "home_record": "6-7",
+   "away_win_prob": 0.42,
+   "home_win_prob": 0.58
+  },
+  {
+   "slot": "SUNDAY NOON GAME",
+   "away": "PA Dive Your Way",
+   "home": "Joey Lunchbox",
+   "rosters": [
+    [
+     "PA DIVE YOUR WAY (Kaleb)",
+     [
+      "Jared Goff \u2014 vs. TEN (Sun noon), 20.7 proj",
+      "Carnell Tate \u2014 at DET (Sun noon), 15.1 proj",
+      "RJ Harvey \u2014 at NYJ (Sun noon), 11.0 proj"
+     ]
+    ],
+    [
+     "JOEY LUNCHBOX (Leif)",
+     [
+      "Josh Allen \u2014 at GB (SNF), 19.3 proj",
+      "Christian McCaffrey \u2014 vs. LAR (Sun 3:25), 18.7 proj",
+      "Derrick Henry \u2014 vs. TB (Sun noon), 16.6 proj"
+     ]
+    ]
+   ],
+   "trend": "Kaleb is 9-4 and still riding a four-game win streak, but this is his lowest projection in weeks (93.7, with Tyrone Tracy Jr. on IR eating a bench spot) against Leif's 111.2. Leif is a 60% favorite \u2014 the single biggest single-matchup swing between record and projection on the board this week.",
+   "h2h": "Kaleb leads Leif 4-3 all-time.",
+   "away_owner": "Kaleb",
+   "home_owner": "Leif",
+   "pick": "Leif",
+   "away_proj": 93.7,
+   "home_proj": 111.2,
+   "away_record": "9-4",
+   "home_record": "8-5",
+   "away_win_prob": 0.4,
+   "home_win_prob": 0.6
+  },
+  {
+   "slot": "MONDAY NIGHT GAME",
+   "away": "A Slap in the Face",
+   "home": "Uncut Cokerr",
+   "rosters": [
+    [
+     "A SLAP IN THE FACE (Isaac)",
+     [
+      "Ja'Marr Chase \u2014 vs. KC (Sun noon), 20.4 proj",
+      "C.J. Stroud \u2014 at WSH (Sun noon), 18.8 proj",
+      "Malik Nabers \u2014 at SEA (Sun 3:25), 13.8 proj"
+     ]
+    ],
+    [
+     "UNCUT COKERR (Adam)",
+     [
+      "Kenneth Walker III \u2014 at CIN (Sun noon), 22.0 proj",
+      "Bucky Irving \u2014 at BAL (Sun noon), 20.2 proj",
+      "Jaxon Smith-Njigba \u2014 vs. NYG (Sun 3:25), 19.8 proj"
+     ]
+    ]
+   ],
+   "trend": "This one closes out on Monday night \u2014 Isaac's got two pieces in the Steelers-at-Jaguars game (Jakobi Meyers and Chris Boswell). Not that it should matter: Adam's the league's #1 power team for a reason \u2014 132.3 projected, essentially maxed out (132.2 optimal \u2014 nothing meaningfully better on his bench), and a 68% favorite, the biggest mismatch on the board. Isaac started Javonte Williams through Dallas's bye for a built-in zero, the same bye-week lineup mistake that cost Kaleb two weeks ago, leaving his 110.3-optimal lineup set at just 100.0.",
+   "h2h": "Isaac leads Adam 5-3 all-time.",
+   "away_owner": "Isaac",
+   "home_owner": "Adam",
+   "pick": "Adam",
+   "away_proj": 100.0,
+   "home_proj": 132.3,
+   "away_record": "5-8",
+   "home_record": "9-4",
+   "away_win_prob": 0.32,
+   "home_win_prob": 0.68
+  },
+  {
+   "slot": "SUNDAY NOON GAME",
+   "away": "Taylor Gang",
+   "home": "The Aura Farm",
+   "rosters": [
+    [
+     "TAYLOR GANG (CJ)",
+     [
+      "Chuba Hubbard \u2014 vs. NO (Sun noon), 22.5 proj",
+      "Bryce Young \u2014 vs. NO (Sun noon), 17.7 proj",
+      "Jonathan Taylor \u2014 at PHI (Sun noon), 17.1 proj"
+     ]
+    ],
+    [
+     "THE AURA FARM (Christian)",
+     [
+      "DeVonta Smith \u2014 vs. IND (Sun noon), 17.9 proj",
+      "Jordan Love \u2014 vs. BUF (SNF), 15.7 proj",
+      "George Kittle \u2014 vs. LAR (Sun 3:25), 13.4 proj"
+     ]
+    ]
+   ],
+   "trend": "CJ is 8-5 on a four-game streak and a 60% favorite off 121.2 projected; Christian's 103.8 as-set is well under his 107.0 optimal, the widest gap of anyone favored to lose this week. Both rosters lean almost entirely on the Sunday noon window \u2014 over 100 combined points from CJ's side alone land there.",
+   "h2h": "Christian leads CJ 6-2 all-time.",
+   "away_owner": "CJ",
+   "home_owner": "Christian",
+   "pick": "Christian",
+   "away_proj": 121.2,
+   "home_proj": 103.8,
+   "away_record": "8-5",
+   "home_record": "7-6",
+   "away_win_prob": 0.6,
+   "home_win_prob": 0.4
+  },
+  {
+   "slot": "SUNDAY NIGHT GAME",
+   "away": "Think I Heard A Bell",
+   "home": "Finding Nico",
+   "rosters": [
+    [
+     "THINK I HEARD A BELL (Noah)",
+     [
+      "James Cook III \u2014 at GB (SNF), 17.5 proj",
+      "Rhamondre Stevenson \u2014 vs. MIN (Thu 7:15), 16.5 proj",
+      "Jayden Daniels \u2014 vs. HOU (Sun noon, Questionable), 17.8 proj"
+     ]
+    ],
+    [
+     "FINDING NICO (Mitchell)",
+     [
+      "Jahmyr Gibbs \u2014 vs. TEN (Sun noon, Questionable), 29.9 proj",
+      "Matthew Golden \u2014 vs. BUF (SNF), 16.6 proj",
+      "Nico Collins \u2014 at WSH (Sun noon), 14.0 proj"
+     ]
+    ]
+   ],
+   "trend": "A near-coinflip between the two worst records on the board (3-10 vs. 4-9) \u2014 Noah's 109.6 to Mitchell's 108.2, 51% favorite either way. Mitchell's optimal lineup (121.2) is well above his as-set 108.2, almost entirely because Jahmyr Gibbs is questionable; if he's active and anywhere near his 29.9 projection \u2014 the single highest of any starter in the league this week \u2014 this isn't close.",
+   "h2h": "Mitchell leads Noah 7-2 all-time.",
+   "away_owner": "Noah",
+   "home_owner": "Mitchell",
+   "pick": "Mitchell",
+   "away_proj": 109.6,
+   "home_proj": 108.2,
+   "away_record": "3-10",
+   "home_record": "4-9",
+   "away_win_prob": 0.51,
+   "home_win_prob": 0.49
+  }
+ ],
+ "dress": {
+  "owner": "Noah",
+  "team": "Think I Heard A Bell",
+  "owner_full": "Noah Thesing",
+  "record": "3-10",
+  "pf": 1349.3,
+  "streak": "L4",
+  "rival": "Mitchell",
+  "rival_team": "Finding Nico",
+  "rival_record": "4-9",
+  "rival_pf": 1538.5,
+  "gap": 189.2,
+  "sim_pct": 100.0,
+  "leverage": {
+   "win": {
+    "dress": 100.0,
+    "playoff": 0.0
+   },
+   "lose": {
+    "dress": 100.0,
+    "playoff": 0.0
+   }
+  },
+  "last_in_outcomes": 64,
+  "total_outcomes": 64,
+  "margin_multiple": 2.4,
+  "biggest_margin": {
+   "margin": 80.16,
+   "winner": "Peter",
+   "loser": "Leif",
+   "week": 4
+  },
+  "isaac_floor": "5-9"
+ },
+ "swing": {
+  "week": 14,
+  "home": "Logan",
+  "away": "Grant",
+  "home_team": "Runnin' Rezac",
+  "away_team": "Amon that inhaler",
+  "sides": {
+   "Logan": {
+    "win": {
+     "dress": 0.0,
+     "playoff": 100.0
+    },
+    "lose": {
+     "dress": 0.0,
+     "playoff": 0.0
+    }
+   },
+   "Grant": {
+    "win": {
+     "dress": 0.0,
+     "playoff": 100.0
+    },
+    "lose": {
+     "dress": 0.0,
+     "playoff": 0.0
+    }
+   }
+  }
+ },
+ "locked_in": [
+  "Adam",
+  "CJ",
+  "Christian",
+  "John",
+  "Kaleb",
+  "Leif"
+ ],
+ "playoffs": {
+  "bye": {
+   "owner": "Adam",
+   "team": "Uncut Cokerr",
+   "wins": 10,
+   "losses": 4,
+   "pf_proj": 1879.6,
+   "seed": 1,
+   "record": "10-4"
+  },
+  "round1": [
+   {
+    "high": {
+     "owner": "Leif",
+     "team": "Joey Lunchbox",
+     "wins": 9,
+     "losses": 5,
+     "pf_proj": 1565.6,
+     "seed": 2,
+     "record": "9-5"
+    },
+    "low": {
+     "owner": "Logan",
+     "team": "Runnin' Rezac",
+     "wins": 7,
+     "losses": 7,
+     "pf_proj": 1686.6,
+     "seed": 7,
+     "record": "7-7"
+    }
+   },
+   {
+    "high": {
+     "owner": "Kaleb",
+     "team": "PA Dive Your Way",
+     "wins": 9,
+     "losses": 5,
+     "pf_proj": 1467.4,
+     "seed": 3,
+     "record": "9-5"
+    },
+    "low": {
+     "owner": "CJ",
+     "team": "Taylor Gang",
+     "wins": 8,
+     "losses": 6,
+     "pf_proj": 1599.4,
+     "seed": 6,
+     "record": "8-6"
+    }
+   },
+   {
+    "high": {
+     "owner": "Christian",
+     "team": "The Aura Farm",
+     "wins": 8,
+     "losses": 6,
+     "pf_proj": 1774.2,
+     "seed": 4,
+     "record": "8-6"
+    },
+    "low": {
+     "owner": "John",
+     "team": "RIPukachu",
+     "wins": 8,
+     "losses": 6,
+     "pf_proj": 1736.5,
+     "seed": 5,
+     "record": "8-6"
+    }
+   }
+  ]
+ },
+ "toilet": {
+  "safe": {
+   "owner": "Grant",
+   "team": "Amon that inhaler",
+   "wins": 6,
+   "losses": 8,
+   "pf_proj": 1624.7,
+   "seed": 8,
+   "record": "6-8"
+  },
+  "round1": [
+   {
+    "high": {
+     "owner": "Peter",
+     "team": "The Basement Of KK",
+     "wins": 6,
+     "losses": 8,
+     "pf_proj": 1448.5,
+     "seed": 9,
+     "record": "6-8"
+    },
+    "low": {
+     "owner": "Noah",
+     "team": "Think I Heard A Bell",
+     "wins": 3,
+     "losses": 11,
+     "pf_proj": 1458.9,
+     "seed": 12,
+     "record": "3-11"
+    }
+   },
+   {
+    "high": {
+     "owner": "Mitchell",
+     "team": "Finding Nico",
+     "wins": 5,
+     "losses": 9,
+     "pf_proj": 1646.7,
+     "seed": 10,
+     "record": "5-9"
+    },
+    "low": {
+     "owner": "Isaac",
+     "team": "A Slap in the Face",
+     "wins": 5,
+     "losses": 9,
+     "pf_proj": 1555.9,
+     "seed": 11,
+     "record": "5-9"
+    }
+   }
+  ]
+ },
+ "odds_rows": [
+  {
+   "owner": "Adam",
+   "team": "Uncut Cokerr",
+   "record": "9-4",
+   "pf": 1747.3,
+   "playoff": 100.0,
+   "bye": 87.7,
+   "one": 87.7,
+   "dress": 0.0,
+   "avg_wins": 9.7,
+   "mean": 130.1,
+   "sd": 24.9
+  },
+  {
+   "owner": "Kaleb",
+   "team": "PA Dive Your Way",
+   "record": "9-4",
+   "pf": 1373.7,
+   "playoff": 100.0,
+   "bye": 12.3,
+   "one": 12.3,
+   "dress": 0.0,
+   "avg_wins": 9.4,
+   "mean": 108.1,
+   "sd": 20.7
+  },
+  {
+   "owner": "Leif",
+   "team": "Joey Lunchbox",
+   "record": "8-5",
+   "pf": 1454.4,
+   "playoff": 100.0,
+   "bye": 0.0,
+   "one": 0.0,
+   "dress": 0.0,
+   "avg_wins": 8.6,
+   "mean": 112.9,
+   "sd": 28.7
+  },
+  {
+   "owner": "CJ",
+   "team": "Taylor Gang",
+   "record": "8-5",
+   "pf": 1478.2,
+   "playoff": 100.0,
+   "bye": 0.0,
+   "one": 0.0,
+   "dress": 0.0,
+   "avg_wins": 8.3,
+   "mean": 114.3,
+   "sd": 19.8
+  },
+  {
+   "owner": "Christian",
+   "team": "The Aura Farm",
+   "record": "7-6",
+   "pf": 1670.4,
+   "playoff": 100.0,
+   "bye": 0.0,
+   "one": 0.0,
+   "dress": 0.0,
+   "avg_wins": 7.7,
+   "mean": 125.6,
+   "sd": 16.7
+  },
+  {
+   "owner": "John",
+   "team": "RIPukachu",
+   "record": "7-6",
+   "pf": 1641.6,
+   "playoff": 100.0,
+   "bye": 0.0,
+   "one": 0.0,
+   "dress": 0.0,
+   "avg_wins": 7.7,
+   "mean": 123.9,
+   "sd": 27.2
+  },
+  {
+   "owner": "Logan",
+   "team": "Runnin' Rezac",
+   "record": "6-7",
+   "pf": 1560.5,
+   "playoff": 55.2,
+   "bye": 0.0,
+   "one": 0.0,
+   "dress": 0.0,
+   "avg_wins": 6.6,
+   "mean": 119.1,
+   "sd": 24.4
+  },
+  {
+   "owner": "Grant",
+   "team": "Amon that inhaler",
+   "record": "6-7",
+   "pf": 1498.3,
+   "playoff": 44.8,
+   "bye": 0.0,
+   "one": 0.0,
+   "dress": 0.0,
+   "avg_wins": 6.4,
+   "mean": 115.5,
+   "sd": 20.0
+  },
+  {
+   "owner": "Peter",
+   "team": "The Basement Of KK",
+   "record": "6-7",
+   "pf": 1340.8,
+   "playoff": 0.0,
+   "bye": 0.0,
+   "one": 0.0,
+   "dress": 0.0,
+   "avg_wins": 6.3,
+   "mean": 106.2,
+   "sd": 25.4
+  },
+  {
+   "owner": "Isaac",
+   "team": "A Slap in the Face",
+   "record": "5-8",
+   "pf": 1455.9,
+   "playoff": 0.0,
+   "bye": 0.0,
+   "one": 0.0,
+   "dress": 0.0,
+   "avg_wins": 5.3,
+   "mean": 113.0,
+   "sd": 16.4
+  },
+  {
+   "owner": "Mitchell",
+   "team": "Finding Nico",
+   "record": "4-9",
+   "pf": 1538.5,
+   "playoff": 0.0,
+   "bye": 0.0,
+   "one": 0.0,
+   "dress": 0.0,
+   "avg_wins": 4.6,
+   "mean": 117.8,
+   "sd": 27.7
+  },
+  {
+   "owner": "Noah",
+   "team": "Think I Heard A Bell",
+   "record": "3-10",
+   "pf": 1349.3,
+   "playoff": 0.0,
+   "bye": 0.0,
+   "one": 0.0,
+   "dress": 100.0,
+   "avg_wins": 3.4,
+   "mean": 106.7,
+   "sd": 22.1
+  }
+ ],
+ "leverage": [
+  {
+   "week": 14,
+   "home": "Adam",
+   "away": "Isaac",
+   "home_team": "Uncut Cokerr",
+   "away_team": "A Slap in the Face",
+   "sides": {
+    "Adam": {
+     "win": {
+      "dress": 0.0,
+      "playoff": 100.0
+     },
+     "lose": {
+      "dress": 0.0,
+      "playoff": 100.0
+     }
+    },
+    "Isaac": {
+     "win": {
+      "dress": 0.0,
+      "playoff": 0.0
+     },
+     "lose": {
+      "dress": 0.0,
+      "playoff": 0.0
+     }
+    }
+   }
+  },
+  {
+   "week": 14,
+   "home": "Logan",
+   "away": "Grant",
+   "home_team": "Runnin' Rezac",
+   "away_team": "Amon that inhaler",
+   "sides": {
+    "Logan": {
+     "win": {
+      "dress": 0.0,
+      "playoff": 100.0
+     },
+     "lose": {
+      "dress": 0.0,
+      "playoff": 0.0
+     }
+    },
+    "Grant": {
+     "win": {
+      "dress": 0.0,
+      "playoff": 100.0
+     },
+     "lose": {
+      "dress": 0.0,
+      "playoff": 0.0
+     }
+    }
+   }
+  },
+  {
+   "week": 14,
+   "home": "Christian",
+   "away": "CJ",
+   "home_team": "The Aura Farm",
+   "away_team": "Taylor Gang",
+   "sides": {
+    "Christian": {
+     "win": {
+      "dress": 0.0,
+      "playoff": 100.0
+     },
+     "lose": {
+      "dress": 0.0,
+      "playoff": 100.0
+     }
+    },
+    "CJ": {
+     "win": {
+      "dress": 0.0,
+      "playoff": 100.0
+     },
+     "lose": {
+      "dress": 0.0,
+      "playoff": 100.0
+     }
+    }
+   }
+  },
+  {
+   "week": 14,
+   "home": "Leif",
+   "away": "Kaleb",
+   "home_team": "Joey Lunchbox",
+   "away_team": "PA Dive Your Way",
+   "sides": {
+    "Leif": {
+     "win": {
+      "dress": 0.0,
+      "playoff": 100.0
+     },
+     "lose": {
+      "dress": 0.0,
+      "playoff": 100.0
+     }
+    },
+    "Kaleb": {
+     "win": {
+      "dress": 0.0,
+      "playoff": 100.0
+     },
+     "lose": {
+      "dress": 0.0,
+      "playoff": 100.0
+     }
+    }
+   }
+  },
+  {
+   "week": 14,
+   "home": "Mitchell",
+   "away": "Noah",
+   "home_team": "Finding Nico",
+   "away_team": "Think I Heard A Bell",
+   "sides": {
+    "Mitchell": {
+     "win": {
+      "dress": 0.0,
+      "playoff": 0.0
+     },
+     "lose": {
+      "dress": 0.0,
+      "playoff": 0.0
+     }
+    },
+    "Noah": {
+     "win": {
+      "dress": 100.0,
+      "playoff": 0.0
+     },
+     "lose": {
+      "dress": 100.0,
+      "playoff": 0.0
+     }
+    }
+   }
+  },
+  {
+   "week": 14,
+   "home": "Peter",
+   "away": "John",
+   "home_team": "The Basement Of KK",
+   "away_team": "RIPukachu",
+   "sides": {
+    "Peter": {
+     "win": {
+      "dress": 0.0,
+      "playoff": 0.0
+     },
+     "lose": {
+      "dress": 0.0,
+      "playoff": 0.0
+     }
+    },
+    "John": {
+     "win": {
+      "dress": 0.0,
+      "playoff": 100.0
+     },
+     "lose": {
+      "dress": 0.0,
+      "playoff": 100.0
+     }
+    }
+   }
+  }
+ ],
+ "sweep": {
+  "total": 64,
+  "seed_range": {
+   "Adam": [
+    1,
+    2
+   ],
+   "Kaleb": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "CJ": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "Leif": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "Christian": [
+    3,
+    4,
+    5,
+    6
+   ],
+   "John": [
+    4,
+    5,
+    6
+   ],
+   "Logan": [
+    7,
+    8,
+    9
+   ],
+   "Grant": [
+    7,
+    8,
+    9
+   ],
+   "Peter": [
+    8,
+    9,
+    10
+   ],
+   "Isaac": [
+    9,
+    10,
+    11
+   ],
+   "Mitchell": [
+    10,
+    11
+   ],
+   "Noah": [
+    12
+   ]
+  },
+  "top7": {
+   "Adam": 64,
+   "Kaleb": 64,
+   "CJ": 64,
+   "Leif": 64,
+   "Christian": 64,
+   "John": 64,
+   "Logan": 32,
+   "Grant": 32,
+   "Peter": 0,
+   "Isaac": 0,
+   "Mitchell": 0,
+   "Noah": 0
+  },
+  "seed8": {
+   "Adam": 0,
+   "Kaleb": 0,
+   "CJ": 0,
+   "Leif": 0,
+   "Christian": 0,
+   "John": 0,
+   "Logan": 16,
+   "Grant": 16,
+   "Peter": 32,
+   "Isaac": 0,
+   "Mitchell": 0,
+   "Noah": 0
+  },
+  "last": {
+   "Adam": 0,
+   "Kaleb": 0,
+   "CJ": 0,
+   "Leif": 0,
+   "Christian": 0,
+   "John": 0,
+   "Logan": 0,
+   "Grant": 0,
+   "Peter": 0,
+   "Isaac": 0,
+   "Mitchell": 0,
+   "Noah": 64
+  },
+  "bye": {
+   "Adam": 48,
+   "Kaleb": 16,
+   "CJ": 0,
+   "Leif": 0,
+   "Christian": 0,
+   "John": 0,
+   "Logan": 0,
+   "Grant": 0,
+   "Peter": 0,
+   "Isaac": 0,
+   "Mitchell": 0,
+   "Noah": 0
+  }
+ },
+ "season_facts": {
+  "high_score": {
+   "score": 172.72,
+   "owner": "John",
+   "week": 5
+  },
+  "biggest_margin": {
+   "margin": 80.16,
+   "winner": "Peter",
+   "loser": "Leif",
+   "week": 4
+  },
+  "noah_scores": [
+   84.22,
+   85.22,
+   79.56,
+   110.5,
+   141.34,
+   108.5,
+   107.94,
+   143.06,
+   109.36,
+   91.42,
+   89.16,
+   127.4,
+   71.6
+  ]
+ },
+ "format": {
+  "playoff_teams": 7,
+  "safe_seed": 8,
+  "toilet_seeds": [
+   9,
+   10,
+   11,
+   12
+  ]
+ }
+}

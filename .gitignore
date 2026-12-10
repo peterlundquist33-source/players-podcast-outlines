@@ -3,3 +3,4 @@ __pycache__/
 wk*.json
 deep*.json
 post-trade-*.json
+node_modules/
