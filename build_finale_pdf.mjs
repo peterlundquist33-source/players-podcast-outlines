@@ -1076,7 +1076,12 @@ async function main() {
   doc.setSubject(
     "Week 14 season finale: final-week stakes, projected playoff bracket, and a hypothetical toilet bowl format for 2027"
   );
+  // fixed dates keep rebuilds byte-identical, so re-running the build does
+  // not show up as a spurious diff on the committed PDF
   doc.setCreationDate(new Date("2026-12-10T12:00:00Z"));
+  doc.setModificationDate(new Date("2026-12-10T12:00:00Z"));
+  doc.setProducer("build_finale_pdf.mjs (pdf-lib)");
+  doc.setCreator("build_finale_pdf.mjs");
 
   titlePage();
   dressPage();
