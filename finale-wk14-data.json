@@ -1,7 +1,7 @@
 {
  "season": 2026,
  "week": 14,
- "generated": "2026-12-10",
+ "generated": "2026-12-11",
  "games_left": 6,
  "sims": 10000,
  "picks": {
@@ -23,9 +23,9 @@
    "pf": 1747.3,
    "pa": 1498.7,
    "streak": "W2",
-   "proj": 132.3,
-   "optimal_proj": 132.2,
-   "win_prob": 0.68
+   "proj": 131.9,
+   "optimal_proj": 132.6,
+   "win_prob": 0.61
   },
   "Kaleb": {
    "owner": "Kaleb",
@@ -37,9 +37,9 @@
    "pf": 1373.7,
    "pa": 1321.2,
    "streak": "W4",
-   "proj": 93.7,
-   "optimal_proj": 108.7,
-   "win_prob": 0.4
+   "proj": 118.2,
+   "optimal_proj": 118.5,
+   "win_prob": 0.53
   },
   "CJ": {
    "owner": "CJ",
@@ -51,9 +51,9 @@
    "pf": 1478.2,
    "pa": 1453.7,
    "streak": "W4",
-   "proj": 121.2,
-   "optimal_proj": 121.0,
-   "win_prob": 0.6
+   "proj": 107.4,
+   "optimal_proj": 117.7,
+   "win_prob": 0.46
   },
   "Leif": {
    "owner": "Leif",
@@ -65,9 +65,9 @@
    "pf": 1454.4,
    "pa": 1413.3,
    "streak": "L2",
-   "proj": 111.2,
-   "optimal_proj": 113.8,
-   "win_prob": 0.6
+   "proj": 113.4,
+   "optimal_proj": 113.3,
+   "win_prob": 0.47
   },
   "Christian": {
    "owner": "Christian",
@@ -79,9 +79,9 @@
    "pf": 1670.4,
    "pa": 1544.8,
    "streak": "W2",
-   "proj": 103.8,
-   "optimal_proj": 107.0,
-   "win_prob": 0.4
+   "proj": 114.5,
+   "optimal_proj": 116.5,
+   "win_prob": 0.54
   },
   "John": {
    "owner": "John",
@@ -93,9 +93,9 @@
    "pf": 1641.6,
    "pa": 1521.6,
    "streak": "L1",
-   "proj": 94.9,
-   "optimal_proj": 108.1,
-   "win_prob": 0.42
+   "proj": 115.9,
+   "optimal_proj": 115.8,
+   "win_prob": 0.55
   },
   "Logan": {
    "owner": "Logan",
@@ -107,8 +107,8 @@
    "pf": 1560.5,
    "pa": 1636.2,
    "streak": "W1",
-   "proj": 126.1,
-   "optimal_proj": 126.2,
+   "proj": 126.6,
+   "optimal_proj": 128.7,
    "win_prob": 0.5
   },
   "Grant": {
@@ -121,8 +121,8 @@
    "pf": 1498.3,
    "pa": 1532.8,
    "streak": "L1",
-   "proj": 126.4,
-   "optimal_proj": 126.3,
+   "proj": 126.5,
+   "optimal_proj": 126.4,
    "win_prob": 0.5
   },
   "Peter": {
@@ -135,9 +135,9 @@
    "pf": 1340.8,
    "pa": 1456.2,
    "streak": "W1",
-   "proj": 107.7,
+   "proj": 108.1,
    "optimal_proj": 108.0,
-   "win_prob": 0.58
+   "win_prob": 0.45
   },
   "Isaac": {
    "owner": "Isaac",
@@ -149,9 +149,9 @@
    "pf": 1455.9,
    "pa": 1571.8,
    "streak": "L4",
-   "proj": 100.0,
-   "optimal_proj": 110.3,
-   "win_prob": 0.32
+   "proj": 110.4,
+   "optimal_proj": 110.5,
+   "win_prob": 0.39
   },
   "Mitchell": {
    "owner": "Mitchell",
@@ -163,9 +163,9 @@
    "pf": 1538.5,
    "pa": 1710.2,
    "streak": "L2",
-   "proj": 108.2,
-   "optimal_proj": 121.2,
-   "win_prob": 0.49
+   "proj": 117.8,
+   "optimal_proj": 117.8,
+   "win_prob": 0.56
   },
   "Noah": {
    "owner": "Noah",
@@ -177,9 +177,9 @@
    "pf": 1349.3,
    "pa": 1448.3,
    "streak": "L4",
-   "proj": 109.6,
-   "optimal_proj": 112.7,
-   "win_prob": 0.51
+   "proj": 107.2,
+   "optimal_proj": 111.7,
+   "win_prob": 0.44
   }
  },
  "games": [
@@ -188,18 +188,18 @@
    "home": "Adam",
    "away_team": "A Slap in the Face",
    "home_team": "Uncut Cokerr",
-   "away_proj": 100.0,
-   "home_proj": 132.3,
-   "away_win_prob": 0.32,
-   "home_win_prob": 0.68
+   "away_proj": 110.4,
+   "home_proj": 131.9,
+   "away_win_prob": 0.39,
+   "home_win_prob": 0.61
   },
   {
    "away": "Grant",
    "home": "Logan",
    "away_team": "Amon that inhaler",
    "home_team": "Runnin' Rezac",
-   "away_proj": 126.4,
-   "home_proj": 126.1,
+   "away_proj": 126.5,
+   "home_proj": 126.6,
    "away_win_prob": 0.5,
    "home_win_prob": 0.5
   },
@@ -208,40 +208,40 @@
    "home": "Christian",
    "away_team": "Taylor Gang",
    "home_team": "The Aura Farm",
-   "away_proj": 121.2,
-   "home_proj": 103.8,
-   "away_win_prob": 0.6,
-   "home_win_prob": 0.4
+   "away_proj": 107.4,
+   "home_proj": 114.5,
+   "away_win_prob": 0.46,
+   "home_win_prob": 0.54
   },
   {
    "away": "Kaleb",
    "home": "Leif",
    "away_team": "PA Dive Your Way",
    "home_team": "Joey Lunchbox",
-   "away_proj": 93.7,
-   "home_proj": 111.2,
-   "away_win_prob": 0.4,
-   "home_win_prob": 0.6
+   "away_proj": 118.2,
+   "home_proj": 113.4,
+   "away_win_prob": 0.53,
+   "home_win_prob": 0.47
   },
   {
    "away": "Noah",
    "home": "Mitchell",
    "away_team": "Think I Heard A Bell",
    "home_team": "Finding Nico",
-   "away_proj": 109.6,
-   "home_proj": 108.2,
-   "away_win_prob": 0.51,
-   "home_win_prob": 0.49
+   "away_proj": 107.2,
+   "home_proj": 117.8,
+   "away_win_prob": 0.44,
+   "home_win_prob": 0.56
   },
   {
    "away": "John",
    "home": "Peter",
    "away_team": "RIPukachu",
    "home_team": "The Basement Of KK",
-   "away_proj": 94.9,
-   "home_proj": 107.7,
-   "away_win_prob": 0.42,
-   "home_win_prob": 0.58
+   "away_proj": 115.9,
+   "home_proj": 108.1,
+   "away_win_prob": 0.55,
+   "home_win_prob": 0.45
   }
  ],
  "table": [
@@ -250,7 +250,7 @@
    "team": "Uncut Cokerr",
    "wins": 10,
    "losses": 4,
-   "pf_proj": 1879.6,
+   "pf_proj": 1879.2,
    "seed": 1,
    "record": "10-4"
   },
@@ -259,7 +259,7 @@
    "team": "Joey Lunchbox",
    "wins": 9,
    "losses": 5,
-   "pf_proj": 1565.6,
+   "pf_proj": 1567.8,
    "seed": 2,
    "record": "9-5"
   },
@@ -268,7 +268,7 @@
    "team": "PA Dive Your Way",
    "wins": 9,
    "losses": 5,
-   "pf_proj": 1467.4,
+   "pf_proj": 1491.9,
    "seed": 3,
    "record": "9-5"
   },
@@ -277,7 +277,7 @@
    "team": "The Aura Farm",
    "wins": 8,
    "losses": 6,
-   "pf_proj": 1774.2,
+   "pf_proj": 1784.9,
    "seed": 4,
    "record": "8-6"
   },
@@ -286,7 +286,7 @@
    "team": "RIPukachu",
    "wins": 8,
    "losses": 6,
-   "pf_proj": 1736.5,
+   "pf_proj": 1757.5,
    "seed": 5,
    "record": "8-6"
   },
@@ -295,7 +295,7 @@
    "team": "Taylor Gang",
    "wins": 8,
    "losses": 6,
-   "pf_proj": 1599.4,
+   "pf_proj": 1585.6,
    "seed": 6,
    "record": "8-6"
   },
@@ -304,7 +304,7 @@
    "team": "Runnin' Rezac",
    "wins": 7,
    "losses": 7,
-   "pf_proj": 1686.6,
+   "pf_proj": 1687.1,
    "seed": 7,
    "record": "7-7"
   },
@@ -313,7 +313,7 @@
    "team": "Amon that inhaler",
    "wins": 6,
    "losses": 8,
-   "pf_proj": 1624.7,
+   "pf_proj": 1624.8,
    "seed": 8,
    "record": "6-8"
   },
@@ -322,7 +322,7 @@
    "team": "The Basement Of KK",
    "wins": 6,
    "losses": 8,
-   "pf_proj": 1448.5,
+   "pf_proj": 1448.9,
    "seed": 9,
    "record": "6-8"
   },
@@ -331,7 +331,7 @@
    "team": "Finding Nico",
    "wins": 5,
    "losses": 9,
-   "pf_proj": 1646.7,
+   "pf_proj": 1656.3,
    "seed": 10,
    "record": "5-9"
   },
@@ -340,7 +340,7 @@
    "team": "A Slap in the Face",
    "wins": 5,
    "losses": 9,
-   "pf_proj": 1555.9,
+   "pf_proj": 1566.3,
    "seed": 11,
    "record": "5-9"
   },
@@ -349,7 +349,7 @@
    "team": "Think I Heard A Bell",
    "wins": 3,
    "losses": 11,
-   "pf_proj": 1458.9,
+   "pf_proj": 1456.5,
    "seed": 12,
    "record": "3-11"
   }
@@ -363,7 +363,7 @@
     [
      "AMON THAT INHALER (Grant)",
      [
-      "Amon-Ra St. Brown \u2014 vs. TEN (Sun noon), 20.2 proj",
+      "Amon-Ra St. Brown \u2014 vs. TEN (Sun noon), 20.3 proj",
       "Omarion Hampton \u2014 at LV (Sun 3:05), 15.9 proj",
       "Patrick Mahomes \u2014 at CIN (Sun noon), 17.3 proj"
      ]
@@ -377,13 +377,13 @@
      ]
     ]
    ],
-   "trend": "This is as even as it gets: Grant's 126.4 projected to Logan's 126.1, a 50/50 coin flip. Both are 6-7 and fighting for the same playoff cutline. Logan's Justin Jefferson tips it off early \u2014 Vikings at Patriots, Thursday night, 19.8 projected \u2014 before Grant's Amon-Ra St. Brown (20.2) answers Sunday. The week's clearest WR1-on-WR1 duel, just split across two different broadcasts.",
+   "trend": "This is as even as it gets, and it got tighter: Logan's 126.6 to Grant's 126.5, a tenth of a point apart and a genuine 50/50. Both are 6-7 and the winner takes the last playoff spot outright. Logan's Justin Jefferson tips it off early \u2014 Vikings at Patriots, Thursday night, 19.8 projected \u2014 before Grant's Amon-Ra St. Brown (20.3) answers Sunday. The one asymmetry: Grant's lineup is maxed out, while Logan still has 2.1 points on his bench and Josh Jacobs now carrying a Questionable tag.",
    "h2h": "Grant leads Logan 5-4 all-time.",
    "away_owner": "Grant",
    "home_owner": "Logan",
    "pick": "Logan",
-   "away_proj": 126.4,
-   "home_proj": 126.1,
+   "away_proj": 126.5,
+   "home_proj": 126.6,
    "away_record": "6-7",
    "home_record": "6-7",
    "away_win_prob": 0.5,
@@ -397,9 +397,9 @@
     [
      "RIPUKACHU (John)",
      [
-      "Caleb Williams \u2014 at MIA (Sun noon, Questionable), 18.8 proj",
+      "Caleb Williams \u2014 at MIA (Sun noon), 18.8 proj",
       "Blake Corum \u2014 at SF (Sun 3:25), 17.2 proj",
-      "D'Andre Swift \u2014 at MIA (Sun noon), 15.2 proj"
+      "D'Andre Swift \u2014 at MIA (Sun noon, Questionable), 15.2 proj"
      ]
     ],
     [
@@ -411,17 +411,17 @@
      ]
     ]
    ],
-   "trend": "John is down to seven filled starting slots with Trey McBride on bye at TE and no flex replacement set \u2014 a two-slot deficit nobody else on the board is carrying. Peter's lineup, by contrast, is basically optimal already (107.7 as-set vs. a 108.0 ceiling \u2014 essentially nothing left on the bench). Despite being the league's #12 power team to John's #5, Peter is the actual 58% favorite here \u2014 the only Hot Seat team projected to win this week.",
+   "trend": "John has plugged the two empty starting slots he was carrying: Trey McBride's Arizona bye is on the bench, Tee Higgins and Cade Otton fill the WR and TE spots, and he is set at 115.9 within a tenth of his own optimal. That flips the game. Peter's lineup is still perfectly set (108.1 as-set vs. a 108.0 ceiling, nothing left on the bench), but the league's #12 power team is now a 45% underdog to John's 55% \u2014 and seed 8 only stays Peter's if he wins this.",
    "h2h": "John leads Peter 6-3 all-time.",
    "away_owner": "John",
    "home_owner": "Peter",
    "pick": "John",
-   "away_proj": 94.9,
-   "home_proj": 107.7,
+   "away_proj": 115.9,
+   "home_proj": 108.1,
    "away_record": "7-6",
    "home_record": "6-7",
-   "away_win_prob": 0.42,
-   "home_win_prob": 0.58
+   "away_win_prob": 0.55,
+   "home_win_prob": 0.45
   },
   {
    "slot": "SUNDAY NOON GAME",
@@ -432,8 +432,8 @@
      "PA DIVE YOUR WAY (Kaleb)",
      [
       "Jared Goff \u2014 vs. TEN (Sun noon), 20.7 proj",
-      "Carnell Tate \u2014 at DET (Sun noon), 15.1 proj",
-      "RJ Harvey \u2014 at NYJ (Sun noon), 11.0 proj"
+      "Ashton Jeanty \u2014 vs. LAC (Sun 3:05), 16.5 proj",
+      "Carnell Tate \u2014 at DET (Sun noon), 15.1 proj"
      ]
     ],
     [
@@ -445,17 +445,17 @@
      ]
     ]
    ],
-   "trend": "Kaleb is 9-4 and still riding a four-game win streak, but this is his lowest projection in weeks (93.7, with Tyrone Tracy Jr. on IR eating a bench spot) against Leif's 111.2. Leif is a 60% favorite \u2014 the single biggest single-matchup swing between record and projection on the board this week.",
+   "trend": "Kaleb is 9-4 on a four-game win streak and he is no longer doing it with a half-set lineup: Ashton Jeanty, Breece Hall and Cairo Santos are in, Tyrone Tracy Jr.'s IR spot is off the field, and his 118.2 sits three tenths under his own 118.5 optimal. That turns a 60/40 for Leif into the closest game on the board after the coin flip \u2014 Kaleb by a hair at 53% over Leif's 113.4. Both are already clinched, so this is purely seeding: Kaleb can still steal the #1 bye.",
    "h2h": "Kaleb leads Leif 4-3 all-time.",
    "away_owner": "Kaleb",
    "home_owner": "Leif",
    "pick": "Leif",
-   "away_proj": 93.7,
-   "home_proj": 111.2,
+   "away_proj": 118.2,
+   "home_proj": 113.4,
    "away_record": "9-4",
    "home_record": "8-5",
-   "away_win_prob": 0.4,
-   "home_win_prob": 0.6
+   "away_win_prob": 0.53,
+   "home_win_prob": 0.47
   },
   {
    "slot": "MONDAY NIGHT GAME",
@@ -466,8 +466,8 @@
      "A SLAP IN THE FACE (Isaac)",
      [
       "Ja'Marr Chase \u2014 vs. KC (Sun noon), 20.4 proj",
-      "C.J. Stroud \u2014 at WSH (Sun noon), 18.8 proj",
-      "Malik Nabers \u2014 at SEA (Sun 3:25), 13.8 proj"
+      "C.J. Stroud \u2014 at WSH (Sun noon), 18.9 proj",
+      "Malik Nabers \u2014 at SEA (Sun 3:25, Questionable), 13.8 proj"
      ]
     ],
     [
@@ -479,17 +479,17 @@
      ]
     ]
    ],
-   "trend": "This one closes out on Monday night \u2014 Isaac's got two pieces in the Steelers-at-Jaguars game (Jakobi Meyers and Chris Boswell). Not that it should matter: Adam's the league's #1 power team for a reason \u2014 132.3 projected, essentially maxed out (132.2 optimal \u2014 nothing meaningfully better on his bench), and a 68% favorite, the biggest mismatch on the board. Isaac started Javonte Williams through Dallas's bye for a built-in zero, the same bye-week lineup mistake that cost Kaleb two weeks ago, leaving his 110.3-optimal lineup set at just 100.0.",
+   "trend": "This one closes out on Monday night \u2014 Isaac's got two pieces in the Steelers-at-Jaguars game (Jakobi Meyers and Chris Boswell). He also finally moved Javonte Williams to the bench, so Dallas's bye no longer eats a starting RB slot; Justice Hill's 10.3 takes it and the 10-point self-inflicted gap is closed \u2014 110.4 set against a 110.5 optimal. It barely dents the mismatch. Adam is the league's #1 power team for a reason: 131.9 projected, the top number on the board, a 61% favorite and a 21.5-point edge, the widest of the week. Malik Nabers is Questionable for Isaac.",
    "h2h": "Isaac leads Adam 5-3 all-time.",
    "away_owner": "Isaac",
    "home_owner": "Adam",
    "pick": "Adam",
-   "away_proj": 100.0,
-   "home_proj": 132.3,
+   "away_proj": 110.4,
+   "home_proj": 131.9,
    "away_record": "5-8",
    "home_record": "9-4",
-   "away_win_prob": 0.32,
-   "home_win_prob": 0.68
+   "away_win_prob": 0.39,
+   "home_win_prob": 0.61
   },
   {
    "slot": "SUNDAY NOON GAME",
@@ -507,23 +507,23 @@
     [
      "THE AURA FARM (Christian)",
      [
-      "DeVonta Smith \u2014 vs. IND (Sun noon), 17.9 proj",
+      "DeVonta Smith \u2014 vs. IND (Sun noon, Questionable), 17.9 proj",
       "Jordan Love \u2014 vs. BUF (SNF), 15.7 proj",
       "George Kittle \u2014 vs. LAR (Sun 3:25), 13.4 proj"
      ]
     ]
    ],
-   "trend": "CJ is 8-5 on a four-game streak and a 60% favorite off 121.2 projected; Christian's 103.8 as-set is well under his 107.0 optimal, the widest gap of anyone favored to lose this week. Both rosters lean almost entirely on the Sunday noon window \u2014 over 100 combined points from CJ's side alone land there.",
+   "trend": "The board's biggest reversal. CJ is still 8-5 on a four-game streak, but Ollie Gordon II's RB slot now projects a flat 0.0 with Rashee Rice and DK Metcalf sitting on the bench, which leaves CJ set at 107.4 against a 117.7 optimal \u2014 a 10.3-point gap, the widest in the league this week \u2014 and turns him into a 46% underdog. Christian's 114.5 and 54% make him the favorite now. Both rosters still live almost entirely in the Sunday noon window, and Christian carries his own risk: DeVonta Smith (17.9) is Questionable.",
    "h2h": "Christian leads CJ 6-2 all-time.",
    "away_owner": "CJ",
    "home_owner": "Christian",
    "pick": "Christian",
-   "away_proj": 121.2,
-   "home_proj": 103.8,
+   "away_proj": 107.4,
+   "home_proj": 114.5,
    "away_record": "8-5",
    "home_record": "7-6",
-   "away_win_prob": 0.6,
-   "home_win_prob": 0.4
+   "away_win_prob": 0.46,
+   "home_win_prob": 0.54
   },
   {
    "slot": "SUNDAY NIGHT GAME",
@@ -535,29 +535,29 @@
      [
       "James Cook III \u2014 at GB (SNF), 17.5 proj",
       "Rhamondre Stevenson \u2014 vs. MIN (Thu 7:15), 16.5 proj",
-      "Jayden Daniels \u2014 vs. HOU (Sun noon, Questionable), 17.8 proj"
+      "Jayden Daniels \u2014 vs. HOU (Sun noon), 17.8 proj"
      ]
     ],
     [
      "FINDING NICO (Mitchell)",
      [
-      "Jahmyr Gibbs \u2014 vs. TEN (Sun noon, Questionable), 29.9 proj",
-      "Matthew Golden \u2014 vs. BUF (SNF), 16.6 proj",
-      "Nico Collins \u2014 at WSH (Sun noon), 14.0 proj"
+      "Jahmyr Gibbs \u2014 vs. TEN (Sun noon, Questionable), 26.4 proj",
+      "Matthew Golden \u2014 vs. BUF (SNF, Questionable), 16.6 proj",
+      "Nico Collins \u2014 at WSH (Sun noon), 14.1 proj"
      ]
     ]
    ],
-   "trend": "A near-coinflip between the two worst records on the board (3-10 vs. 4-9) \u2014 Noah's 109.6 to Mitchell's 108.2, 51% favorite either way. Mitchell's optimal lineup (121.2) is well above his as-set 108.2, almost entirely because Jahmyr Gibbs is questionable; if he's active and anywhere near his 29.9 projection \u2014 the single highest of any starter in the league this week \u2014 this isn't close.",
+   "trend": "Still the two worst records on the board (3-10 vs. 4-9), but it isn't a coinflip anymore. Mitchell swapped Dak Prescott's Dallas bye out for Sam Darnold and is now set exactly at his optimal, 117.8, which makes him a 56% favorite over Noah's 107.2. Jahmyr Gibbs is still Questionable and still the highest-projected starter in the league at 26.4 \u2014 Mitchell's whole edge and his whole risk in one name. Noah has 4.5 points left on his bench and the Dress locked in either way.",
    "h2h": "Mitchell leads Noah 7-2 all-time.",
    "away_owner": "Noah",
    "home_owner": "Mitchell",
    "pick": "Mitchell",
-   "away_proj": 109.6,
-   "home_proj": 108.2,
+   "away_proj": 107.2,
+   "home_proj": 117.8,
    "away_record": "3-10",
    "home_record": "4-9",
-   "away_win_prob": 0.51,
-   "home_win_prob": 0.49
+   "away_win_prob": 0.44,
+   "home_win_prob": 0.56
   }
  ],
  "dress": {
@@ -637,7 +637,7 @@
    "team": "Uncut Cokerr",
    "wins": 10,
    "losses": 4,
-   "pf_proj": 1879.6,
+   "pf_proj": 1879.2,
    "seed": 1,
    "record": "10-4"
   },
@@ -648,7 +648,7 @@
      "team": "Joey Lunchbox",
      "wins": 9,
      "losses": 5,
-     "pf_proj": 1565.6,
+     "pf_proj": 1567.8,
      "seed": 2,
      "record": "9-5"
     },
@@ -657,7 +657,7 @@
      "team": "Runnin' Rezac",
      "wins": 7,
      "losses": 7,
-     "pf_proj": 1686.6,
+     "pf_proj": 1687.1,
      "seed": 7,
      "record": "7-7"
     }
@@ -668,7 +668,7 @@
      "team": "PA Dive Your Way",
      "wins": 9,
      "losses": 5,
-     "pf_proj": 1467.4,
+     "pf_proj": 1491.9,
      "seed": 3,
      "record": "9-5"
     },
@@ -677,7 +677,7 @@
      "team": "Taylor Gang",
      "wins": 8,
      "losses": 6,
-     "pf_proj": 1599.4,
+     "pf_proj": 1585.6,
      "seed": 6,
      "record": "8-6"
     }
@@ -688,7 +688,7 @@
      "team": "The Aura Farm",
      "wins": 8,
      "losses": 6,
-     "pf_proj": 1774.2,
+     "pf_proj": 1784.9,
      "seed": 4,
      "record": "8-6"
     },
@@ -697,7 +697,7 @@
      "team": "RIPukachu",
      "wins": 8,
      "losses": 6,
-     "pf_proj": 1736.5,
+     "pf_proj": 1757.5,
      "seed": 5,
      "record": "8-6"
     }
@@ -710,7 +710,7 @@
    "team": "Amon that inhaler",
    "wins": 6,
    "losses": 8,
-   "pf_proj": 1624.7,
+   "pf_proj": 1624.8,
    "seed": 8,
    "record": "6-8"
   },
@@ -721,7 +721,7 @@
      "team": "The Basement Of KK",
      "wins": 6,
      "losses": 8,
-     "pf_proj": 1448.5,
+     "pf_proj": 1448.9,
      "seed": 9,
      "record": "6-8"
     },
@@ -730,7 +730,7 @@
      "team": "Think I Heard A Bell",
      "wins": 3,
      "losses": 11,
-     "pf_proj": 1458.9,
+     "pf_proj": 1456.5,
      "seed": 12,
      "record": "3-11"
     }
@@ -741,7 +741,7 @@
      "team": "Finding Nico",
      "wins": 5,
      "losses": 9,
-     "pf_proj": 1646.7,
+     "pf_proj": 1656.3,
      "seed": 10,
      "record": "5-9"
     },
@@ -750,7 +750,7 @@
      "team": "A Slap in the Face",
      "wins": 5,
      "losses": 9,
-     "pf_proj": 1555.9,
+     "pf_proj": 1566.3,
      "seed": 11,
      "record": "5-9"
     }

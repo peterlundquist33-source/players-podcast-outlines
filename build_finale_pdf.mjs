@@ -343,23 +343,23 @@ function dressPage() {
  * fails on anything that is not a real value for that game. */
 const RECAPS = {
   "Grant at Logan":
-    "Dead even at 6-7 apiece: Grant's 126.4 against Logan's 126.1, with the " +
+    "Dead even at 6-7 apiece: Logan's 126.6 against Grant's 126.5, with the " +
     "last playoff spot sitting on the table.",
   "John at Peter":
-    "John is down two starting slots with Trey McBride on bye, and Peter's " +
-    "near-optimal 107.7 makes the team with the worse record the favorite.",
+    "John has filled both of the starting slots he was short, and his 115.9 " +
+    "now makes him the favorite over Peter's perfectly set 108.1.",
   "Kaleb at Leif":
-    "Kaleb is 9-4 and streaking, but his 93.7 is the lowest projection he " +
-    "has carried in weeks against Leif's 111.2.",
+    "Kaleb is 9-4 and streaking with his lineup finally set in full, and his " +
+    "118.2 against Leif's 113.4 is the tightest game outside the coin flip.",
   "Isaac at Adam":
-    "Adam is the league's top power team at 132.3 and essentially maxed out, " +
-    "while a bye-week zero leaves Isaac set at just 100.0.",
+    "Adam is the league's top power team at 131.9 and essentially maxed out, " +
+    "and benching a bye-week zero only lifts Isaac to 110.4.",
   "CJ at Christian":
-    "CJ brings a four-game streak and 121.2 projected; Christian's 103.8 " +
-    "as-set is the widest gap under optimal of anyone favored to lose.",
+    "CJ brings a four-game streak, but a dead starting slot drops him to " +
+    "107.4 and hands the favorite's role to Christian's 114.5.",
   "Noah at Mitchell":
-    "The two worst records on the board trade punches, Noah's 109.6 to " +
-    "Mitchell's 108.2, with Jahmyr Gibbs questionable for Mitchell.",
+    "The two worst records on the board trade punches, Noah's 107.2 to " +
+    "Mitchell's optimally set 117.8, with Jahmyr Gibbs questionable.",
 };
 
 /** The bold stat callout, derived only from the two win probabilities. */

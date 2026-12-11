@@ -54,18 +54,18 @@ WINNERS = {w for w, _ in PICKS}
 
 # The seed table the PDF prints. seed, owner, record, projected PF.
 EXPECTED_TABLE = [
-    (1, "Adam", "10-4", 1879.6),
-    (2, "Leif", "9-5", 1565.6),
-    (3, "Kaleb", "9-5", 1467.4),
-    (4, "Christian", "8-6", 1774.2),
-    (5, "John", "8-6", 1736.5),
-    (6, "CJ", "8-6", 1599.4),
-    (7, "Logan", "7-7", 1686.6),
-    (8, "Grant", "6-8", 1624.7),
-    (9, "Peter", "6-8", 1448.5),
-    (10, "Mitchell", "5-9", 1646.7),
-    (11, "Isaac", "5-9", 1555.9),
-    (12, "Noah", "3-11", 1458.9),
+    (1, "Adam", "10-4", 1879.2),
+    (2, "Leif", "9-5", 1567.8),
+    (3, "Kaleb", "9-5", 1491.9),
+    (4, "Christian", "8-6", 1784.9),
+    (5, "John", "8-6", 1757.5),
+    (6, "CJ", "8-6", 1585.6),
+    (7, "Logan", "7-7", 1687.1),
+    (8, "Grant", "6-8", 1624.8),
+    (9, "Peter", "6-8", 1448.9),
+    (10, "Mitchell", "5-9", 1656.3),
+    (11, "Isaac", "5-9", 1566.3),
+    (12, "Noah", "3-11", 1456.5),
 ]
 
 w13 = load("2026-week-13.json")["data"]
@@ -128,18 +128,18 @@ ck("all 12 teams play once",
 ck("every pick is a real week-14 pairing",
    sorted(frozenset(p) for p in PICKS) == sorted(frozenset(g) for g in games),
    True)
-ck("Adam projection", proj["Adam"], 132.3)
-ck("Isaac projection", proj["Isaac"], 100.0)
-ck("Logan projection", proj["Logan"], 126.1)
-ck("Grant projection", proj["Grant"], 126.4)
-ck("CJ projection", proj["CJ"], 121.2)
-ck("Christian projection", proj["Christian"], 103.8)
-ck("Leif projection", proj["Leif"], 111.2)
-ck("Kaleb projection", proj["Kaleb"], 93.7)
-ck("Mitchell projection", proj["Mitchell"], 108.2)
-ck("Noah projection", proj["Noah"], 109.6)
-ck("John projection", proj["John"], 94.9)
-ck("Peter projection", proj["Peter"], 107.7)
+ck("Adam projection", proj["Adam"], 131.9)
+ck("Isaac projection", proj["Isaac"], 110.4)
+ck("Logan projection", proj["Logan"], 126.6)
+ck("Grant projection", proj["Grant"], 126.5)
+ck("CJ projection", proj["CJ"], 107.4)
+ck("Christian projection", proj["Christian"], 114.5)
+ck("Leif projection", proj["Leif"], 113.4)
+ck("Kaleb projection", proj["Kaleb"], 118.2)
+ck("Mitchell projection", proj["Mitchell"], 117.8)
+ck("Noah projection", proj["Noah"], 107.2)
+ck("John projection", proj["John"], 115.9)
+ck("Peter projection", proj["Peter"], 108.1)
 
 
 def standings_after(winner_set):
@@ -181,11 +181,11 @@ for w, l in PICKS:
 print("\nTiebreaks inside the seed table")
 pp = {r[0]: r[3] for r in table}
 ck("9-5 tiebreak: Leif over Kaleb", pp["Leif"] > pp["Kaleb"], True)
-ck("Leif-Kaleb margin", round(pp["Leif"] - pp["Kaleb"], 1), 98.2)
+ck("Leif-Kaleb margin", round(pp["Leif"] - pp["Kaleb"], 1), 75.9)
 ck("8-6 tiebreak: Christian over John", pp["Christian"] > pp["John"], True)
 ck("8-6 tiebreak: John over CJ", pp["John"] > pp["CJ"], True)
 ck("6-8 tiebreak: Grant over Peter", pp["Grant"] > pp["Peter"], True)
-ck("Grant-Peter margin", round(pp["Grant"] - pp["Peter"], 1), 176.2)
+ck("Grant-Peter margin", round(pp["Grant"] - pp["Peter"], 1), 175.9)
 ck("5-9 tiebreak: Mitchell over Isaac", pp["Mitchell"] > pp["Isaac"], True)
 
 # ------------------------------------------ exhaustive sweep of all 64 outcomes
@@ -608,11 +608,11 @@ def derive_callout(away, home):
 
 EXPECTED_CALLOUTS = {
     ("Grant", "Logan"): "50/50 COIN FLIP",
-    ("John", "Peter"): "PETER 58% FAVORITE",
-    ("Kaleb", "Leif"): "LEIF 60% FAVORITE",
-    ("Isaac", "Adam"): "ADAM 68% FAVORITE",
-    ("CJ", "Christian"): "CJ 60% FAVORITE",
-    ("Noah", "Mitchell"): "NOAH BY A HAIR · 51%",
+    ("John", "Peter"): "JOHN 55% FAVORITE",
+    ("Kaleb", "Leif"): "KALEB BY A HAIR · 53%",
+    ("Isaac", "Adam"): "ADAM 61% FAVORITE",
+    ("CJ", "Christian"): "CHRISTIAN 54% FAVORITE",
+    ("Noah", "Mitchell"): "MITCHELL 56% FAVORITE",
 }
 for pair, want in EXPECTED_CALLOUTS.items():
     ck(f"callout derived for {pair[0]} at {pair[1]}", derive_callout(*pair), want)
@@ -680,24 +680,24 @@ ck("the superseded \"PETER'S PICK\" label appears anywhere",
 print("\nCard recaps: every figure must be a real value for that game")
 EXPECTED_RECAPS = {
     ("Grant", "Logan"):
-        "Dead even at 6-7 apiece: Grant's 126.4 against Logan's 126.1, with "
+        "Dead even at 6-7 apiece: Logan's 126.6 against Grant's 126.5, with "
         "the last playoff spot sitting on the table.",
     ("John", "Peter"):
-        "John is down two starting slots with Trey McBride on bye, and "
-        "Peter's near-optimal 107.7 makes the team with the worse record the "
-        "favorite.",
+        "John has filled both of the starting slots he was short, and his "
+        "115.9 now makes him the favorite over Peter's perfectly set 108.1.",
     ("Kaleb", "Leif"):
-        "Kaleb is 9-4 and streaking, but his 93.7 is the lowest projection he "
-        "has carried in weeks against Leif's 111.2.",
+        "Kaleb is 9-4 and streaking with his lineup finally set in full, and "
+        "his 118.2 against Leif's 113.4 is the tightest game outside the coin "
+        "flip.",
     ("Isaac", "Adam"):
-        "Adam is the league's top power team at 132.3 and essentially maxed "
-        "out, while a bye-week zero leaves Isaac set at just 100.0.",
+        "Adam is the league's top power team at 131.9 and essentially maxed "
+        "out, and benching a bye-week zero only lifts Isaac to 110.4.",
     ("CJ", "Christian"):
-        "CJ brings a four-game streak and 121.2 projected; Christian's 103.8 "
-        "as-set is the widest gap under optimal of anyone favored to lose.",
+        "CJ brings a four-game streak, but a dead starting slot drops him to "
+        "107.4 and hands the favorite's role to Christian's 114.5.",
     ("Noah", "Mitchell"):
-        "The two worst records on the board trade punches, Noah's 109.6 to "
-        "Mitchell's 108.2, with Jahmyr Gibbs questionable for Mitchell.",
+        "The two worst records on the board trade punches, Noah's 107.2 to "
+        "Mitchell's optimally set 117.8, with Jahmyr Gibbs questionable.",
 }
 for (away, home), recap in EXPECTED_RECAPS.items():
     page = CARD_PAGES[(away, home)]

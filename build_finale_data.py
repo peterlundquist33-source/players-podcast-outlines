@@ -268,7 +268,7 @@ def build():
     return {
         "season": w13["season"],
         "week": 14,
-        "generated": "2026-12-10",
+        "generated": "2026-12-11",
         "games_left": odds["games_left"],
         "sims": odds["sims"],
         "picks": PICKS,

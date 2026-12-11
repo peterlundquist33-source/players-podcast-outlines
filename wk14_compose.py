@@ -52,28 +52,31 @@ LOCK += "and he's covering playoff/seeding stakes in the matchups instead ]"
 HOT_SEAT = [
     ("A Slap in the Face — Isaac",
      "5-8 and power #10, on an L4 skid after last week's 34.32-point loss "
-     "to Logan. All-play 48.3% (8th of 12). Started Javonte Williams at RB "
-     "through Dallas's bye for a built-in zero, the same bye-week "
-     "self-sabotage that put Kaleb in this seat two weeks ago — his "
-     "110.3-optimal lineup is only set at 100.0, a 10.3-point gap. Draws "
-     "Adam, the league's #1 power team and a 68% favorite — the longest "
-     "odds of anyone on this list."),
+     "to Logan. All-play 48.3% (8th of 12). He did fix the one thing he "
+     "could: Javonte Williams is on the bench now instead of starting at "
+     "RB through Dallas's bye, Justice Hill's 10.3 takes the slot, and the "
+     "10-point hole he was carrying is gone — 110.4 as-set against a 110.5 "
+     "optimal. It still isn't enough. He draws Adam, the league's #1 power "
+     "team and a 61% favorite — the longest odds of anyone on this list."),
     ("Think I Heard A Bell — Noah",
      "3-10, power #11, on an L4 skid of his own. Dead last in the league "
      "in all-play at 45-98 (31.5%) and second-worst in recent form (24.2%). "
      "Two Questionable tags — Jayden Daniels and Kyren Williams — both "
      "busted last week for a combined 34.7 points under projection, the "
      "difference between his 71.60 and a result that wouldn't have been "
-     "the week's lowest score. Draws Mitchell in a near-coinflip (51% "
-     "favorite) — his best shot of the three teams here to climb out."),
+     "the week's lowest score. Kyren is benched this week and Daniels is "
+     "healthy, but Mitchell rebuilt his own lineup and Noah is down to a "
+     "44% underdog with 4.5 points still sitting on his bench."),
     ("The Basement Of KK — Peter",
      "6-7, power #12 — dead last — despite snapping back to a W1 after "
      "beating Noah by just 6.00 last week. Worst recent form in the league "
-     "at 3.0% and dead last in PF/G at 103.1. The one bright spot: his "
-     "lineup is already optimal (108.0 projected equals his 108.0 ceiling, "
-     "nothing left on the bench) and he's an actual 58% favorite this week "
-     "— the best win probability of anyone on the Hot Seat, against a John "
-     "squad playing a man down with Trey McBride on bye at TE."),
+     "at 3.0% and dead last in PF/G at 103.1. The one bright spot is still "
+     "his lineup: 108.1 as-set against a 108.0 optimal, nothing left on "
+     "the bench. But John has since filled both of the empty slots he was "
+     "carrying — Trey McBride's bye is benched, Tee Higgins and Cade Otton "
+     "are in — which flipped Peter from a 58% favorite to a 45% underdog. "
+     "That is still the best win probability of anyone on the Hot Seat, "
+     "which tells you how this week looks for all three."),
 ]
 
 # Weekly awards, rows 21-24: label in B, body in C, owner in E. All four
@@ -143,7 +146,7 @@ MATCHUPS = [
         away="Amon that inhaler", home="Runnin' Rezac",
         rosters=[
             ("AMON THAT INHALER (Grant)", [
-                "Amon-Ra St. Brown — vs. TEN (Sun noon), 20.2 proj",
+                "Amon-Ra St. Brown — vs. TEN (Sun noon), 20.3 proj",
                 "Omarion Hampton — at LV (Sun 3:05), 15.9 proj",
                 "Patrick Mahomes — at CIN (Sun noon), 17.3 proj",
             ]),
@@ -153,13 +156,15 @@ MATCHUPS = [
                 "Zach Charbonnet — vs. NYG (Sun 3:25), 17.5 proj",
             ]),
         ],
-        trend="This is as even as it gets: Grant's 126.4 projected to "
-              "Logan's 126.1, a 50/50 coin flip. Both are 6-7 and fighting "
-              "for the same playoff cutline. Logan's Justin Jefferson tips "
-              "it off early — Vikings at Patriots, Thursday night, 19.8 "
-              "projected — before Grant's Amon-Ra St. Brown (20.2) answers "
-              "Sunday. The week's clearest WR1-on-WR1 duel, just split "
-              "across two different broadcasts.",
+        trend="This is as even as it gets, and it got tighter: Logan's "
+              "126.6 to Grant's 126.5, a tenth of a point apart and a "
+              "genuine 50/50. Both are 6-7 and the winner takes the last "
+              "playoff spot outright. Logan's Justin Jefferson tips it off "
+              "early — Vikings at Patriots, Thursday night, 19.8 projected "
+              "— before Grant's Amon-Ra St. Brown (20.3) answers Sunday. "
+              "The one asymmetry: Grant's lineup is maxed out, while Logan "
+              "still has 2.1 points on his bench and Josh Jacobs now "
+              "carrying a Questionable tag.",
         h2h="Grant leads Logan 5-4 all-time.",
     ),
     dict(
@@ -167,10 +172,10 @@ MATCHUPS = [
         away="RIPukachu", home="The Basement Of KK",
         rosters=[
             ("RIPUKACHU (John)", [
-                "Caleb Williams — at MIA (Sun noon, Questionable), 18.8 "
-                "proj",
+                "Caleb Williams — at MIA (Sun noon), 18.8 proj",
                 "Blake Corum — at SF (Sun 3:25), 17.2 proj",
-                "D'Andre Swift — at MIA (Sun noon), 15.2 proj",
+                "D'Andre Swift — at MIA (Sun noon, Questionable), 15.2 "
+                "proj",
             ]),
             ("THE BASEMENT OF KK (Peter)", [
                 "Bijan Robinson — at CLE (Sun noon), 18.0 proj",
@@ -179,14 +184,14 @@ MATCHUPS = [
                 "proj",
             ]),
         ],
-        trend="John is down to seven filled starting slots with Trey "
-              "McBride on bye at TE and no flex replacement set — a "
-              "two-slot deficit nobody else on the board is carrying. "
-              "Peter's lineup, by contrast, is basically optimal already "
-              "(107.7 as-set vs. a 108.0 ceiling — essentially nothing "
-              "left on the bench). Despite being the league's #12 power "
-              "team to John's #5, Peter is the actual 58% favorite here "
-              "— the only Hot Seat team projected to win this week.",
+        trend="John has plugged the two empty starting slots he was "
+              "carrying: Trey McBride's Arizona bye is on the bench, Tee "
+              "Higgins and Cade Otton fill the WR and TE spots, and he is "
+              "set at 115.9 within a tenth of his own optimal. That flips "
+              "the game. Peter's lineup is still perfectly set (108.1 "
+              "as-set vs. a 108.0 ceiling, nothing left on the bench), but "
+              "the league's #12 power team is now a 45% underdog to John's "
+              "55% — and seed 8 only stays Peter's if he wins this.",
         h2h="John leads Peter 6-3 all-time.",
     ),
     dict(
@@ -195,8 +200,8 @@ MATCHUPS = [
         rosters=[
             ("PA DIVE YOUR WAY (Kaleb)", [
                 "Jared Goff — vs. TEN (Sun noon), 20.7 proj",
+                "Ashton Jeanty — vs. LAC (Sun 3:05), 16.5 proj",
                 "Carnell Tate — at DET (Sun noon), 15.1 proj",
-                "RJ Harvey — at NYJ (Sun noon), 11.0 proj",
             ]),
             ("JOEY LUNCHBOX (Leif)", [
                 "Josh Allen — at GB (SNF), 19.3 proj",
@@ -204,11 +209,14 @@ MATCHUPS = [
                 "Derrick Henry — vs. TB (Sun noon), 16.6 proj",
             ]),
         ],
-        trend="Kaleb is 9-4 and still riding a four-game win streak, but "
-              "this is his lowest projection in weeks (93.7, with Tyrone "
-              "Tracy Jr. on IR eating a bench spot) against Leif's 111.2. "
-              "Leif is a 60% favorite — the single biggest single-matchup "
-              "swing between record and projection on the board this week.",
+        trend="Kaleb is 9-4 on a four-game win streak and he is no longer "
+              "doing it with a half-set lineup: Ashton Jeanty, Breece Hall "
+              "and Cairo Santos are in, Tyrone Tracy Jr.'s IR spot is off "
+              "the field, and his 118.2 sits three tenths under his own "
+              "118.5 optimal. That turns a 60/40 for Leif into the closest "
+              "game on the board after the coin flip — Kaleb by a hair at "
+              "53% over Leif's 113.4. Both are already clinched, so this "
+              "is purely seeding: Kaleb can still steal the #1 bye.",
         h2h="Kaleb leads Leif 4-3 all-time.",
     ),
     dict(
@@ -217,8 +225,9 @@ MATCHUPS = [
         rosters=[
             ("A SLAP IN THE FACE (Isaac)", [
                 "Ja'Marr Chase — vs. KC (Sun noon), 20.4 proj",
-                "C.J. Stroud — at WSH (Sun noon), 18.8 proj",
-                "Malik Nabers — at SEA (Sun 3:25), 13.8 proj",
+                "C.J. Stroud — at WSH (Sun noon), 18.9 proj",
+                "Malik Nabers — at SEA (Sun 3:25, Questionable), 13.8 "
+                "proj",
             ]),
             ("UNCUT COKERR (Adam)", [
                 "Kenneth Walker III — at CIN (Sun noon), 22.0 proj",
@@ -228,15 +237,14 @@ MATCHUPS = [
         ],
         trend="This one closes out on Monday night — Isaac's got two "
               "pieces in the Steelers-at-Jaguars game (Jakobi Meyers and "
-              "Chris Boswell). Not that it should matter: Adam's the "
-              "league's #1 power team for a reason — 132.3 projected, "
-              "essentially maxed out (132.2 optimal — nothing meaningfully "
-              "better on his bench), and a 68% favorite, the biggest "
-              "mismatch on the board. Isaac started Javonte Williams "
-              "through Dallas's bye "
-              "for a built-in zero, the same bye-week lineup mistake that "
-              "cost Kaleb two weeks ago, leaving his 110.3-optimal lineup "
-              "set at just 100.0.",
+              "Chris Boswell). He also finally moved Javonte Williams to "
+              "the bench, so Dallas's bye no longer eats a starting RB "
+              "slot; Justice Hill's 10.3 takes it and the 10-point "
+              "self-inflicted gap is closed — 110.4 set against a 110.5 "
+              "optimal. It barely dents the mismatch. Adam is the league's "
+              "#1 power team for a reason: 131.9 projected, the top number "
+              "on the board, a 61% favorite and a 21.5-point edge, the "
+              "widest of the week. Malik Nabers is Questionable for Isaac.",
         h2h="Isaac leads Adam 5-3 all-time.",
     ),
     dict(
@@ -249,17 +257,21 @@ MATCHUPS = [
                 "Jonathan Taylor — at PHI (Sun noon), 17.1 proj",
             ]),
             ("THE AURA FARM (Christian)", [
-                "DeVonta Smith — vs. IND (Sun noon), 17.9 proj",
+                "DeVonta Smith — vs. IND (Sun noon, Questionable), 17.9 "
+                "proj",
                 "Jordan Love — vs. BUF (SNF), 15.7 proj",
                 "George Kittle — vs. LAR (Sun 3:25), 13.4 proj",
             ]),
         ],
-        trend="CJ is 8-5 on a four-game streak and a 60% favorite off "
-              "121.2 projected; Christian's 103.8 as-set is well under his "
-              "107.0 optimal, the widest gap of anyone favored to lose "
-              "this week. Both rosters lean almost entirely on the Sunday "
-              "noon window — over 100 combined points from CJ's side alone "
-              "land there.",
+        trend="The board's biggest reversal. CJ is still 8-5 on a "
+              "four-game streak, but Ollie Gordon II's RB slot now "
+              "projects a flat 0.0 with Rashee Rice and DK Metcalf sitting "
+              "on the bench, which leaves CJ set at 107.4 against a 117.7 "
+              "optimal — a 10.3-point gap, the widest in the league this "
+              "week — and turns him into a 46% underdog. Christian's 114.5 "
+              "and 54% make him the favorite now. Both rosters still live "
+              "almost entirely in the Sunday noon window, and Christian "
+              "carries his own risk: DeVonta Smith (17.9) is Questionable.",
         h2h="Christian leads CJ 6-2 all-time.",
     ),
     dict(
@@ -269,23 +281,24 @@ MATCHUPS = [
             ("THINK I HEARD A BELL (Noah)", [
                 "James Cook III — at GB (SNF), 17.5 proj",
                 "Rhamondre Stevenson — vs. MIN (Thu 7:15), 16.5 proj",
-                "Jayden Daniels — vs. HOU (Sun noon, Questionable), 17.8 "
-                "proj",
+                "Jayden Daniels — vs. HOU (Sun noon), 17.8 proj",
             ]),
             ("FINDING NICO (Mitchell)", [
-                "Jahmyr Gibbs — vs. TEN (Sun noon, Questionable), 29.9 "
+                "Jahmyr Gibbs — vs. TEN (Sun noon, Questionable), 26.4 "
                 "proj",
-                "Matthew Golden — vs. BUF (SNF), 16.6 proj",
-                "Nico Collins — at WSH (Sun noon), 14.0 proj",
+                "Matthew Golden — vs. BUF (SNF, Questionable), 16.6 proj",
+                "Nico Collins — at WSH (Sun noon), 14.1 proj",
             ]),
         ],
-        trend="A near-coinflip between the two worst records on the board "
-              "(3-10 vs. 4-9) — Noah's 109.6 to Mitchell's 108.2, 51% "
-              "favorite either way. Mitchell's optimal lineup (121.2) is "
-              "well above his as-set 108.2, almost entirely because Jahmyr "
-              "Gibbs is questionable; if he's active and anywhere near his "
-              "29.9 projection — the single highest of any starter in the "
-              "league this week — this isn't close.",
+        trend="Still the two worst records on the board (3-10 vs. 4-9), "
+              "but it isn't a coinflip anymore. Mitchell swapped Dak "
+              "Prescott's Dallas bye out for Sam Darnold and is now set "
+              "exactly at his optimal, 117.8, which makes him a 56% "
+              "favorite over Noah's 107.2. Jahmyr Gibbs is still "
+              "Questionable and still the highest-projected starter in the "
+              "league at 26.4 — Mitchell's whole edge and his whole risk "
+              "in one name. Noah has 4.5 points left on his bench and the "
+              "Dress locked in either way.",
         h2h="Mitchell leads Noah 7-2 all-time.",
     ),
 ]
