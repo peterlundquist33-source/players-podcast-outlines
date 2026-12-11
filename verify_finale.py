@@ -514,6 +514,233 @@ ck("seed 8 has no toilet-bowl opponent", derived_seat[8] in opponent, False)
 ck("only the last seed wears the Dress under today's rule",
    [s for s, o in derived_seat.items() if s == 12], [12])
 
+# ===========================================================================
+# The rebuilt PDF itself: cover art, and the magazine matchup cards.
+#
+# Everything below re-derives the card text from the raw league files on its
+# own code path and then checks it against the words actually printed in
+# week-14-finale.pdf, so a wrong callout, a mislabelled implication or a
+# dropped pick fails here instead of in front of the league.
+# ===========================================================================
+import re
+import subprocess
+
+PDF = HERE / "week-14-finale.pdf"
+COVER_ART = HERE / "assets" / "week-14-cover.png"
+
+print("\nThe built PDF")
+ck("PDF exists", PDF.exists(), True)
+ck("cover art is committed alongside the builder", COVER_ART.exists(), True)
+
+info = subprocess.run(
+    ["pdfinfo", str(PDF)], capture_output=True, text=True, check=True
+).stdout
+page_count = int(re.search(r"^Pages:\s+(\d+)$", info, re.M).group(1))
+ck("page count: cover + dress + 3 card pages + stakes + 2 brackets",
+   page_count, 8)
+
+raw = subprocess.run(
+    ["pdftotext", "-layout", str(PDF), "-"],
+    capture_output=True, text=True, check=True,
+).stdout
+# pdftotext separates pages with a form feed; the trailing one is not a page.
+pdf_pages = raw.split("\f")[:-1]
+ck("text extraction yields one block per page", len(pdf_pages), page_count)
+
+norm = [re.sub(r"\s+", " ", p).strip() for p in pdf_pages]
+ck("page 1 is the cover art and carries no text of its own", norm[0], "")
+# the cover is placed at the image's own aspect ratio, so it is neither
+# cropped nor stretched
+import struct
+
+png = COVER_ART.read_bytes()
+ck("cover art is a PNG", png[:8], b"\x89PNG\r\n\x1a\n")
+iw, ih = struct.unpack(">II", png[16:24])
+ck("cover art is 1024x1536", [iw, ih], [1024, 1536])
+sizes = re.findall(r"^Page\s+(\d+) size:\s+([\d.]+) x ([\d.]+) pts", info, re.M)
+if not sizes:  # pdfinfo prints a single "Page size:" when they all match
+    sizes = [("1", *re.search(r"^Page size:\s+([\d.]+) x ([\d.]+) pts",
+                              info, re.M).groups())]
+cover_w, cover_h = (float(x) for x in sizes[0][1:])
+ck("cover page is 612pt wide, like the rest of the document", cover_w, 612.0)
+ck("cover page height preserves the art's aspect ratio",
+   round(cover_h, 1), round(612.0 * ih / iw, 1))
+
+# ---------------------------------------------------- the matchup card pages
+print("\nMatchup cards (pages 3-5, two games each)")
+CARD_PAGES = {  # (away, home) -> 1-indexed PDF page
+    ("Grant", "Logan"): 3,
+    ("John", "Peter"): 3,
+    ("Kaleb", "Leif"): 4,
+    ("Isaac", "Adam"): 4,
+    ("CJ", "Christian"): 5,
+    ("Noah", "Mitchell"): 5,
+}
+ck("the six week-14 pairings are exactly the six cards",
+   sorted(tuple(sorted(k)) for k in CARD_PAGES),
+   sorted(tuple(sorted(g)) for g in games))
+ck("each card uses the real away/home order",
+   sorted(CARD_PAGES), sorted(games))
+ck("two cards per page",
+   [list(CARD_PAGES.values()).count(p) for p in (3, 4, 5)], [2, 2, 2])
+
+# win probabilities, straight off the preview file
+win_prob = {}
+for m in w14["matchups"]:
+    for side in ("away", "home"):
+        win_prob[m[side]["owner"]] = m[side]["win_prob"]
+for away, home in CARD_PAGES:
+    ck(f"{away}/{home} win probabilities sum to 1",
+       round(win_prob[away] + win_prob[home], 3), 1.0)
+
+
+def derive_callout(away, home):
+    """The bold stat line: named favourite and rounded win probability."""
+    a, h = round(win_prob[away] * 100), round(win_prob[home] * 100)
+    pct = max(a, h)
+    fav = away if a >= h else home
+    if pct == 50:
+        return "50/50 COIN FLIP"
+    if pct <= 53:
+        return f"{fav.upper()} BY A HAIR · {pct}%"
+    return f"{fav.upper()} {pct}% FAVORITE"
+
+
+EXPECTED_CALLOUTS = {
+    ("Grant", "Logan"): "50/50 COIN FLIP",
+    ("John", "Peter"): "PETER 58% FAVORITE",
+    ("Kaleb", "Leif"): "LEIF 60% FAVORITE",
+    ("Isaac", "Adam"): "ADAM 68% FAVORITE",
+    ("CJ", "Christian"): "CJ 60% FAVORITE",
+    ("Noah", "Mitchell"): "NOAH BY A HAIR · 51%",
+}
+for pair, want in EXPECTED_CALLOUTS.items():
+    ck(f"callout derived for {pair[0]} at {pair[1]}", derive_callout(*pair), want)
+    ck(f"callout printed for {pair[0]} at {pair[1]}",
+       want in norm[CARD_PAGES[pair] - 1], True)
+ck("one callout names no favourite (the 50/50 game)",
+   [p for p, c in EXPECTED_CALLOUTS.items() if c == "50/50 COIN FLIP"],
+   [("Grant", "Logan")])
+
+# ------------------------------------------- the two implication bullets
+# Same classification the stakes labels use, worded for the card.
+def derive_implication(owner, side):
+    if side["win"]["dress"] == 100.0 and side["lose"]["dress"] == 100.0:
+        return f"{owner} wears the Dress either way."
+    if side["win"]["playoff"] == 100.0 and side["lose"]["playoff"] == 0.0:
+        return f"{owner} wins -> in as the #7 seed. Loses -> season over."
+    if side["win"]["playoff"] == 100.0 and side["lose"]["playoff"] == 100.0:
+        return f"{owner} is already clinched — this is a seeding game."
+    return f"{owner} is eliminated — playing for bottom-four position."
+
+
+# the "#7 seed" promise on the Grant/Logan card has to be true in every outcome
+gl_winner_is_7 = all(
+    standings_after(set(combo))[6][0] in ("Grant", "Logan")
+    for combo in product(*games)
+)
+ck("the Grant/Logan winner is the #7 seed in all 64 outcomes",
+   gl_winner_is_7, True)
+for o in ("Grant", "Logan"):
+    ck(f"{o} is seed 7 in every outcome he wins",
+       all(standings_after(set(c))[6][0] == o
+           for c in product(*games) if o in c),
+       True)
+
+for (away, home), page in CARD_PAGES.items():
+    lv = next(l for l in odds["leverage"] if {l["away"], l["home"]} == {away, home})
+    for owner in (away, home):
+        want = derive_implication(owner, lv["sides"][owner])
+        ck(f"{owner}'s implication bullet on the {away}/{home} card",
+           want in norm[page - 1], True)
+        # and it agrees with the stake label verified further up
+        kind = ("wears the Dress" if "Dress" in want
+                else "wins ->" if "wins ->" in want
+                else "clinched" if "clinched" in want
+                else "eliminated")
+        ck(f"{owner}'s bullet matches his stake label",
+           kind,
+           {"Locked into the Dress": "wears the Dress",
+            "Win and in. Lose and out.": "wins ->",
+            "Already clinched": "clinched",
+            "Eliminated": "eliminated"}[seen[owner]])
+
+# ----------------------------------------------------------- Peter's picks
+print("\nPETE'S PICK on every card")
+for (away, home), page in CARD_PAGES.items():
+    winner = next(w for w, l in PICKS if {w, l} == {away, home})
+    ck(f"pick printed for {away} at {home}",
+       f"PETE'S PICK {winner}" in norm[page - 1], True)
+ck("six picks printed in all",
+   sum(p.count("PETE'S PICK") for p in norm), 6)
+ck("the superseded \"PETER'S PICK\" label appears anywhere",
+   any("PETER'S PICK" in p for p in norm), False)
+
+# ---------------------------------- the one-sentence recaps, number by number
+print("\nCard recaps: every figure must be a real value for that game")
+EXPECTED_RECAPS = {
+    ("Grant", "Logan"):
+        "Dead even at 6-7 apiece: Grant's 126.4 against Logan's 126.1, with "
+        "the last playoff spot sitting on the table.",
+    ("John", "Peter"):
+        "John is down two starting slots with Trey McBride on bye, and "
+        "Peter's near-optimal 107.7 makes the team with the worse record the "
+        "favorite.",
+    ("Kaleb", "Leif"):
+        "Kaleb is 9-4 and streaking, but his 93.7 is the lowest projection he "
+        "has carried in weeks against Leif's 111.2.",
+    ("Isaac", "Adam"):
+        "Adam is the league's top power team at 132.3 and essentially maxed "
+        "out, while a bye-week zero leaves Isaac set at just 100.0.",
+    ("CJ", "Christian"):
+        "CJ brings a four-game streak and 121.2 projected; Christian's 103.8 "
+        "as-set is the widest gap under optimal of anyone favored to lose.",
+    ("Noah", "Mitchell"):
+        "The two worst records on the board trade punches, Noah's 109.6 to "
+        "Mitchell's 108.2, with Jahmyr Gibbs questionable for Mitchell.",
+}
+for (away, home), recap in EXPECTED_RECAPS.items():
+    page = CARD_PAGES[(away, home)]
+    ck(f"recap printed on the {away}/{home} card", recap in norm[page - 1], True)
+    allowed = {
+        f"{proj[away]:.1f}", f"{proj[home]:.1f}",
+        f"{wins[away]}-{losses[away]}", f"{wins[home]}-{losses[home]}",
+    }
+    found = set(re.findall(r"\d+-\d+|\d+\.\d+|\d+", recap))
+    ck(f"every number in the {away}/{home} recap is real data",
+       sorted(found - allowed), [])
+    ck(f"the {away}/{home} recap is a single sentence", recap.count(". "), 0)
+
+# ------------------------------- the rosters Peter asked to drop are really gone
+print("\nRoster dumps are out of the matchup section")
+ck("a 'Key starters' roster section appears anywhere",
+   any("Key starters" in p for p in norm), False)
+leaked = [
+    bullet
+    for m in payload["matchups"]
+    for _, bullets in m["rosters"]
+    for bullet in bullets
+    if re.sub(r"\s+", " ", bullet) in " ".join(norm)
+]
+ck("no roster line survives anywhere in the PDF", leaked, [])
+ck("the payload still carries the rosters for other uses",
+   sum(len(b) for m in payload["matchups"] for _, b in m["rosters"]), 36)
+
+# ------------------------------------- the rest of the document is still there
+print("\nThe rest of the document survived the redesign")
+for want, page in (
+    ("The Dress is decided", 2),
+    ("What everyone still needs", 6),
+    ("Playoffs: 7 teams, 1 bye", 7),
+    ("PROJECTED FINAL STANDINGS", 7),
+    ("The Toilet Bowl", 8),
+    ("TOILET BOWL ROUND 1", 8),
+):
+    ck(f"page {page} still carries {want!r}", want in norm[page - 1], True)
+for seed, owner, record, _ in EXPECTED_TABLE:
+    ck(f"standings row {seed} ({owner}) still printed",
+       f"{seed} {owner}" in norm[6] and record in norm[6], True)
+
 print(f"\n{checks} checks run")
 if fails:
     for f in fails:

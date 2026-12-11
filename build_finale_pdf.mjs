@@ -6,12 +6,17 @@
  * usual podcast-outline webpage for this one week. Every number comes from
  * finale-wk14-data.json, which build_finale_data.py derives from the
  * players-league data files; verify_finale.py re-derives the seed table, both
- * brackets and the Dress tiebreak independently and fails loudly on a
- * mismatch. Nothing is hand-typed here except section framing.
+ * brackets, the Dress tiebreak and every word on the matchup cards
+ * independently, then checks them against the text this script actually
+ * printed. Nothing is hand-typed here except section framing and the
+ * one-sentence card recaps, which verify_finale.py holds its own copy of.
+ *
+ * Page 1 is assets/week-14-cover.png, the approved cover art, placed full
+ * bleed and untouched.
  *
  *   python3 build_finale_data.py finale-wk14-data.json
- *   python3 verify_finale.py
  *   node build_finale_pdf.mjs
+ *   python3 verify_finale.py      # reads the PDF this build just wrote
  */
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -21,6 +26,8 @@ import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
 const HERE = dirname(fileURLToPath(import.meta.url));
 const DATA = JSON.parse(readFileSync(join(HERE, "finale-wk14-data.json"), "utf8"));
 const OUT = join(HERE, "week-14-finale.pdf");
+// Pre-approved tabloid cover art, used verbatim as the full-bleed first page.
+const COVER = join(HERE, "assets", "week-14-cover.png");
 
 // ---------------------------------------------------------------- palette
 // Lifted from style.css so the PDF matches the outline site.
@@ -61,6 +68,7 @@ const safe = (s) =>
     .replace(/‘|’/g, "'")
     .replace(/“|”/g, '"')
     .replace(/…/g, "...")
+    .replace(/→/g, "->")
     .replace(/ /g, " ");
 
 const tw = (s, font, size) => font.widthOfTextAtSize(safe(s), size);
@@ -160,7 +168,7 @@ function newPage(eyebrow, title, { dark = false } = {}) {
 }
 
 function footers() {
-  const total = pages.length + 1; // + the title page, which carries no footer
+  const total = pages.length + 1; // + the cover page, which carries no footer
   pages.forEach((page, i) => {
     line(page, M, FOOT + 14, M + CW, FOOT + 14, RULE, 0.7);
     text(page, "Players League  ·  2026  ·  Week 14: The Finale", {
@@ -181,88 +189,15 @@ function footers() {
 }
 
 // ------------------------------------------------------------------ page 1
-function titlePage() {
-  const page = doc.addPage([W, H]);
-  rect(page, 0, 0, W, H, NAVY);
-  rect(page, 0, H - 10, W, 10, GOLD);
-  rect(page, 0, 0, W, 10, GOLD);
-  // faint inner frame
-  page.drawRectangle({
-    x: M - 14,
-    y: 90,
-    width: CW + 28,
-    height: H - 200,
-    borderColor: hex("#24375c"),
-    borderWidth: 1,
-  });
-
-  let y = H - 178;
-  textC(page, "THE PLAYERS LEAGUE  ·  2026 SEASON", {
-    cx: W / 2,
-    y,
-    size: 10,
-    font: FB,
-    color: GOLD2,
-  });
-  y -= 62;
-  textC(page, "WEEK 14", { cx: W / 2, y, size: 46, font: FB, color: INK });
-  y -= 70;
-  textC(page, "THE FINALE", { cx: W / 2, y, size: 62, font: FB, color: GOLD });
-  y -= 34;
-  rect(page, W / 2 - 70, y, 140, 2, GOLD2);
-
-  y -= 46;
-  const blurb =
-    "The last week of the regular season. Six games, one playoff spot still " +
-    "live, and the Dress already decided.";
-  for (const l of wrap(blurb, F, 13, CW - 90)) {
-    textC(page, l, { cx: W / 2, y, size: 13, font: F, color: DIM });
-    y -= 20;
-  }
-
-  y -= 26;
-  rect(page, M + 30, y - 46, CW - 60, 54, NAVY2);
-  rect(page, M + 30, y - 46, 3, 54, GOLD);
-  textC(page, "REGULAR SEASON ENDS THIS WEEK  ·  PLAYOFFS BEGIN WEEK 15", {
-    cx: W / 2,
-    y: y - 14,
-    size: 9.5,
-    font: FB,
-    color: GOLD2,
-  });
-  textC(
-    page,
-    `All 12 teams have ${DATA.games_left * 2 / 12 === 1 ? "one game" : "games"} left — every scenario in here resolves Monday night.`,
-    { cx: W / 2, y: y - 32, size: 9, font: F, color: DIM }
-  );
-
-  y -= 96;
-  textC(page, "INSIDE", { cx: W / 2, y, size: 8.5, font: FB, color: GOLD2 });
-  y -= 20;
-  const toc = [
-    "The Dress is already locked in",
-    "All six Week 14 matchups, with picks",
-    "What everyone still needs",
-    "Projected playoff bracket",
-    "Hypothetical toilet bowl bracket (2027 pitch)",
-  ];
-  for (const t of toc) {
-    textC(page, t, { cx: W / 2, y, size: 10, font: F, color: INK });
-    y -= 17;
-  }
-
-  textC(page, "Prepared December 10, 2026", {
-    cx: W / 2,
-    y: 116,
-    size: 8,
-    font: F,
-    color: hex("#6d80a4"),
-  });
-  textC(
-    page,
-    `Seeding derived from Week 13 standings + Week 14 projections  ·  ${DATA.sims.toLocaleString("en-US")}-sim odds model`,
-    { cx: W / 2, y: 102, size: 7.5, font: F, color: hex("#6d80a4") }
-  );
+/** The approved cover art, placed full bleed and untouched: no crop, no
+ * stretch, no type on top. The page is sized to the image's own 2:3 aspect at
+ * the document's width, so the art fills it edge to edge at its native
+ * proportions. */
+async function coverPage() {
+  const png = await doc.embedPng(readFileSync(COVER));
+  const ph = (W * png.height) / png.width;
+  const page = doc.addPage([W, ph]);
+  page.drawImage(png, { x: 0, y: 0, width: W, height: ph });
 }
 
 // ------------------------------------------------------------------ page 2
@@ -401,161 +336,203 @@ function dressPage() {
   );
 }
 
-// ------------------------------------------------------- pages 3-8: matchups
-function matchupPage(m, idx) {
-  const { page } = newPage(
-    `Matchup ${idx + 1} of 6  ·  ${m.slot}`,
-    `${m.away_owner} vs. ${m.home_owner}`
-  );
-  let y = H - BAND - 30;
+// --------------------------------------------- pages 3-5: the matchup cards
+/** One-sentence recaps, tightened by hand from the `trend` paragraphs in the
+ * payload. Every figure in them is a projection or record straight off the
+ * payload; verify_finale.py re-checks each number against the league data and
+ * fails on anything that is not a real value for that game. */
+const RECAPS = {
+  "Grant at Logan":
+    "Dead even at 6-7 apiece: Grant's 126.4 against Logan's 126.1, with the " +
+    "last playoff spot sitting on the table.",
+  "John at Peter":
+    "John is down two starting slots with Trey McBride on bye, and Peter's " +
+    "near-optimal 107.7 makes the team with the worse record the favorite.",
+  "Kaleb at Leif":
+    "Kaleb is 9-4 and streaking, but his 93.7 is the lowest projection he " +
+    "has carried in weeks against Leif's 111.2.",
+  "Isaac at Adam":
+    "Adam is the league's top power team at 132.3 and essentially maxed out, " +
+    "while a bye-week zero leaves Isaac set at just 100.0.",
+  "CJ at Christian":
+    "CJ brings a four-game streak and 121.2 projected; Christian's 103.8 " +
+    "as-set is the widest gap under optimal of anyone favored to lose.",
+  "Noah at Mitchell":
+    "The two worst records on the board trade punches, Noah's 109.6 to " +
+    "Mitchell's 108.2, with Jahmyr Gibbs questionable for Mitchell.",
+};
 
-  // ---- score strip: two side-by-side team cards
-  const gap = 14;
-  const cw = (CW - gap) / 2;
-  const ch = 84;
-  const sides = [
-    {
-      owner: m.away_owner,
-      team: m.away,
-      record: m.away_record,
-      proj: m.away_proj,
-      wp: m.away_win_prob,
-      tag: "AWAY",
-    },
-    {
-      owner: m.home_owner,
-      team: m.home,
-      record: m.home_record,
-      proj: m.home_proj,
-      wp: m.home_win_prob,
-      tag: "HOME",
-    },
-  ];
-  sides.forEach((s, i) => {
-    const x = M + i * (cw + gap);
-    const win = s.owner === m.pick;
-    rect(page, x, y - ch, cw, ch, win ? NAVY : SOFT);
-    rect(page, x, y - ch, cw, 3, win ? GOLD : RULE);
-    const fg = win ? INK : BODY;
-    const sub = win ? DIM : MUTED;
-    text(page, s.tag, { x: x + 14, y: y - 20, size: 7, font: FB, color: win ? GOLD2 : MUTED });
-    text(page, s.owner, { x: x + 14, y: y - 40, size: 17, font: FB, color: fg });
-    const tn = wrap(s.team, F, 9, cw - 28)[0];
-    text(page, tn, { x: x + 14, y: y - 54, size: 9, font: F, color: sub });
-    text(page, `${s.record}`, { x: x + 14, y: y - 72, size: 9.5, font: FB, color: fg });
-    textR(page, `${s.proj.toFixed(1)}`, {
-      x: x + cw - 14,
-      y: y - 44,
-      size: 20,
-      font: FB,
-      color: win ? GOLD : NAVY,
-    });
-    textR(page, `PROJ  ·  ${Math.round(s.wp * 100)}% WIN`, {
-      x: x + cw - 14,
-      y: y - 60,
-      size: 7.5,
-      font: FB,
-      color: sub,
-    });
-  });
-  y -= ch + 22;
-
-  // ---- key starters, two columns
-  y = heading(page, "Key starters", y);
-  const colW = (CW - gap) / 2;
-  let lowest = y;
-  m.rosters.forEach(([label, bullets], i) => {
-    const x = M + i * (colW + gap);
-    let yy = y;
-    text(page, label, { x, y: yy, size: 8.5, font: FB, color: NAVY });
-    yy -= 15;
-    for (const b of bullets) {
-      rect(page, x, yy + 2.5, 2.5, 2.5, GOLD);
-      for (const [j, l] of wrap(b, F, 9, colW - 12).entries()) {
-        text(page, l, { x: x + 10, y: yy, size: 9, font: j === 0 ? F : F, color: BODY });
-        yy -= 12;
-      }
-      yy -= 3;
-    }
-    lowest = Math.min(lowest, yy);
-  });
-  y = lowest - 12;
-
-  // ---- the trend
-  y = heading(page, "The trend", y);
-  const lines = wrap(m.trend, F, 10, CW - 32);
-  const th = lines.length * 14 + 22;
-  rect(page, M, y - th + 10, CW, th, SOFT);
-  rect(page, M, y - th + 10, 3, th, NAVY2);
-  let ty = y - 4;
-  for (const l of lines) {
-    text(page, l, { x: M + 16, y: ty, size: 10, font: F, color: BODY });
-    ty -= 14;
-  }
-  y = y - th - 8;
-
-  // ---- head to head
-  y = heading(page, "Head to head", y);
-  text(page, m.h2h, { x: M, y, size: 10, font: F, color: BODY });
-  y -= 26;
-
-  // ---- Peter's pick
-  rect(page, M, y - 34, CW, 38, NAVY);
-  rect(page, M, y - 34, 4, 38, GOLD);
-  text(page, "PETER'S PICK", { x: M + 18, y: y - 12, size: 8, font: FB, color: GOLD2 });
-  textR(page, m.pick, { x: M + CW - 18, y: y - 20, size: 17, font: FB, color: INK });
-  y -= 56;
-
-  // ---- what the result actually decides, straight off the leverage model
-  y = heading(page, "What this game decides", y);
-  const lev = DATA.leverage.find(
-    (lv) => lv.sides[m.away_owner] && lv.sides[m.home_owner]
-  );
-  [m.away_owner, m.home_owner].forEach((owner, i) => {
-    const s = lev.sides[owner];
-    const { label, note, tone } = decides(owner, s);
-    const x = M + i * (colW + gap);
-    rect(page, x, y - 54, colW, 58, SOFT);
-    rect(page, x, y - 54, 3, 58, tone);
-    text(page, owner.toUpperCase(), {
-      x: x + 14,
-      y: y - 14,
-      size: 8,
-      font: FB,
-      color: MUTED,
-    });
-    text(page, label, { x: x + 14, y: y - 30, size: 10.5, font: FB, color: tone });
-    text(page, note, { x: x + 14, y: y - 45, size: 8.5, font: F, color: MUTED });
-  });
+/** The bold stat callout, derived only from the two win probabilities. */
+function callout(m) {
+  const aw = Math.round(m.away_win_prob * 100);
+  const hw = Math.round(m.home_win_prob * 100);
+  const pct = Math.max(aw, hw);
+  const fav = aw >= hw ? m.away_owner : m.home_owner;
+  if (pct === 50) return "50/50 COIN FLIP";
+  if (pct <= 53) return `${fav.toUpperCase()} BY A HAIR  ·  ${pct}%`;
+  return `${fav.toUpperCase()} ${pct}% FAVORITE`;
 }
 
-/** Classify a side's stake purely from its leverage entry. */
-function decides(owner, s) {
-  const pw = s.win.playoff;
-  const pl = s.lose.playoff;
+/** What a result means for one side, read straight off its leverage entry. */
+function implication(owner, s) {
   if (s.win.dress === 100 && s.lose.dress === 100)
     return {
-      label: "Locked into the Dress",
-      note: "Result does not change it — 100.0% either way.",
+      lead: `${owner} wears the Dress either way.`,
+      note: "100.0% dress odds on a win and on a loss — the result changes nothing.",
       tone: RED,
     };
-  if (pw === 100 && pl === 0)
+  if (s.win.playoff === 100 && s.lose.playoff === 0)
     return {
-      label: "Win and in. Lose and out.",
-      note: "Playoff odds: 100.0% with a win, 0.0% with a loss.",
+      lead: `${owner} wins → in as the #7 seed. Loses → season over.`,
+      note: "100.0% playoff odds with a win, 0.0% with a loss.",
       tone: GOLD,
     };
-  if (pw === 100 && pl === 100)
+  if (s.win.playoff === 100 && s.lose.playoff === 100)
     return {
-      label: "Already clinched",
-      note: "100.0% either way — playing for seeding only.",
+      lead: `${owner} is already clinched — this is a seeding game.`,
+      note: "100.0% playoff odds whether he wins or loses.",
       tone: GREEN,
     };
   return {
-    label: "Eliminated",
-    note: "0.0% playoff odds either way — playing for position.",
+    lead: `${owner} is eliminated — playing for bottom-four position.`,
+    note: "0.0% playoff odds whether he wins or loses.",
     tone: MUTED,
   };
+}
+
+const HEADER = 50; // navy strip at the top of a card
+const CALLOUT = 36; // the big stat line under it
+
+/** Everything a card needs, so a page can measure before it draws. */
+function cardContent(m) {
+  const key = `${m.away_owner} at ${m.home_owner}`;
+  const recap = RECAPS[key];
+  if (!recap) throw new Error(`no recap written for ${key}`);
+  const lev = DATA.leverage.find(
+    (lv) => lv.sides[m.away_owner] && lv.sides[m.home_owner]
+  );
+  const recapLines = wrap(recap, F, 10.5, CW - 44);
+  const bullets = [m.away_owner, m.home_owner].map((o) =>
+    implication(o, lev.sides[o])
+  );
+  const height =
+    HEADER +
+    CALLOUT +
+    14 + recapLines.length * 14 + 14 + bullets.length * 30 + 10 + 13 + 8 + 32 + 14;
+  return { recapLines, bullets, height };
+}
+
+/** Draw one magazine card. Returns the y below it. */
+function matchupCard(page, m, top) {
+  const { recapLines, bullets, height: h } = cardContent(m);
+
+  // card shell
+  rect(page, M, top - h, CW, h, PAPER, { borderColor: RULE, borderWidth: 1 });
+
+  // ---- navy header: slot, the two owners, the two projections
+  rect(page, M, top - HEADER, CW, HEADER, NAVY);
+  rect(page, M, top - HEADER, 4, HEADER, GOLD);
+  text(page, m.slot, { x: M + 18, y: top - 17, size: 7, font: FB, color: GOLD2 });
+  text(page, `${m.away_owner}  at  ${m.home_owner}`, {
+    x: M + 18,
+    y: top - 38,
+    size: 16,
+    font: FB,
+    color: INK,
+  });
+  textR(page, `${m.away_proj.toFixed(1)}  —  ${m.home_proj.toFixed(1)}`, {
+    x: M + CW - 18,
+    y: top - 32,
+    size: 13,
+    font: FB,
+    color: GOLD,
+  });
+  textR(page, "PROJECTED", {
+    x: M + CW - 18,
+    y: top - 44,
+    size: 6.5,
+    font: FB,
+    color: DIM,
+  });
+
+  // ---- the stat callout
+  let y = top - HEADER;
+  rect(page, M + 1, y - CALLOUT, CW - 2, CALLOUT, SOFT);
+  rect(page, M + 1, y - CALLOUT, 4, CALLOUT, NAVY2);
+  text(page, callout(m), {
+    x: M + 20,
+    y: y - 24,
+    size: 15,
+    font: FB,
+    color: NAVY,
+  });
+  textR(page, `${m.away_record}  ·  ${m.home_record}`, {
+    x: M + CW - 18,
+    y: y - 23,
+    size: 9,
+    font: FB,
+    color: MUTED,
+  });
+  y -= CALLOUT + 22;
+
+  // ---- one-sentence recap
+  for (const l of recapLines) {
+    text(page, l, { x: M + 20, y, size: 10.5, font: F, color: BODY });
+    y -= 14;
+  }
+  y -= 8;
+
+  // ---- one implication bullet per side
+  for (const b of bullets) {
+    rect(page, M + 20, y - 1, 3, 9, b.tone);
+    text(page, b.lead, { x: M + 31, y, size: 10, font: FB, color: BODY });
+    text(page, b.note, { x: M + 31, y: y - 12, size: 8.5, font: F, color: MUTED });
+    y -= 30;
+  }
+  y -= 4;
+
+  // ---- the all-time series, one muted line
+  text(page, `HEAD TO HEAD  ·  ${m.h2h}`, {
+    x: M + 20,
+    y,
+    size: 8.5,
+    font: F,
+    color: MUTED,
+  });
+  y -= 21;
+
+  // ---- Peter's own pick
+  rect(page, M + 20, y - 28, CW - 40, 32, NAVY);
+  rect(page, M + 20, y - 28, 4, 32, GOLD);
+  text(page, "PETE'S PICK", { x: M + 36, y: y - 18, size: 8, font: FB, color: GOLD2 });
+  textR(page, m.pick, {
+    x: M + CW - 36,
+    y: y - 20,
+    size: 15,
+    font: FB,
+    color: INK,
+  });
+
+  return top - h;
+}
+
+/** Two cards to a page, three pages for the six games. The pair is centred in
+ * the content area so a short card does not leave the page bottom-heavy. */
+function matchupPage(pair, idx) {
+  const first = idx * 2 + 1;
+  const { page } = newPage(
+    `Matchups ${first} and ${first + 1} of 6`,
+    "The six games"
+  );
+  const top = H - BAND - 26;
+  const floor = FOOT + 24;
+  const heights = pair.map((m) => cardContent(m).height);
+  const slack = top - floor - heights.reduce((a, b) => a + b, 0);
+  if (slack < 24)
+    throw new Error(`matchup page ${idx + 1} is ${(24 - slack).toFixed(1)}pt over`);
+  const gap = Math.min(44, slack * 0.55);
+  let y = top - (slack - gap) / 2;
+  for (const m of pair) y = matchupCard(page, m, y) - gap;
 }
 
 // ------------------------------------------------------------------ stakes
@@ -1083,9 +1060,11 @@ async function main() {
   doc.setProducer("build_finale_pdf.mjs (pdf-lib)");
   doc.setCreator("build_finale_pdf.mjs");
 
-  titlePage();
+  await coverPage();
   dressPage();
-  DATA.matchups.forEach((m, i) => matchupPage(m, i));
+  // six games, two magazine cards to a page
+  for (let i = 0; i < DATA.matchups.length; i += 2)
+    matchupPage(DATA.matchups.slice(i, i + 2), i / 2);
   stakesPage();
   playoffPage();
   toiletPage();
