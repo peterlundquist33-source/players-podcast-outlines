@@ -19,6 +19,10 @@ ORDER = ["THURSDAY NIGHT GAME", "THANKSGIVING GAME", "BLACK FRIDAY GAME",
 RUNDOWN = [
     ("thankful", ("thankful", "thanksgiving")),
     ("recap",    ("last week", "predictions vs")),
+    # Playoff weeks open with a look back at the whole regular season instead
+    # of one week. Deliberately narrow keywords: the Week 15 tab also has a
+    # "Regular-Season Receipts" block, which is the awards section, not this.
+    ("season",   ("reckoning", "season recap", "regular-season recap")),
     ("awards",   ("award",)),
     ("trades",   ("trade",)),
     ("hotseat",  ("hot seat",)),
@@ -101,6 +105,213 @@ RECAP = {
             "allowed. Luck −1.7.",
             "Noah is 0–4 at 89.9 ppg and an all-play record of 7–37. That one is the roster.",
         ],
+    },
+}
+
+# Whole-season look-back, by the week the outline is for. Only a playoff week
+# has one, and like RECAP the sheet has no cells for it, so it lives here.
+# Every number is re-derived from players-league/tools/data by verify_wk15.py.
+#   marks   — (label, body, tag) headline superlatives
+#   trades  — the season's trade ledger plus the editorial read on it
+#   race    — standings/seeding bullets
+#   method  — how the derived numbers were computed, stated on the page
+SEASON = {
+    15: {
+        "title": "Regular-Season Reckoning",
+        "lead": "Fourteen weeks, 84 games, 168 team-weeks, an average margin of "
+                "26.4 points and not one tie all year. Here is the whole regular "
+                "season in receipts — the beatings, the photo finishes, the "
+                "eleven trades, and the 0.84 points that handed out the last "
+                "ticket into this bracket.",
+        "marks": [
+            ("Biggest Blowout of the Season",
+             "Week 4: Peter put up 162.98 on Leif's 82.82 — an 80.16-point "
+             "margin, the widest of 84 games. It was also the best week Peter "
+             "had all year, which is its own punchline: he finished 6-8 with "
+             "1,431.0 points for, the fewest in the league.",
+             "Peter over Leif · Wk 4 · +80.16"),
+            ("Runner-Up Beating",
+             "Week 2: Leif 163.52, Logan 86.36, a 77.16-point margin. Twelve of "
+             "the season's 84 games were decided by more than 50 points, so the "
+             "blowout was not exactly a rare animal.",
+             "Leif over Logan · Wk 2 · +77.16"),
+            ("Closest Game of the Season",
+             "Week 13: CJ 91.76, Leif 91.48. Twenty-eight hundredths of a "
+             "point. Nothing finished level all season — nine games landed "
+             "inside two points and none of them tied.",
+             "CJ over Leif · Wk 13 · +0.28"),
+            ("The 0.84 That Built This Bracket",
+             "Week 14: Grant 123.62, Logan 122.78. Third-closest game of the "
+             "year and the only one that handed out a playoff spot — both teams "
+             "walked in 6-7, the winner took the 7 seed and a trip to Kaleb, "
+             "the loser went home 6-8 holding the fourth-most points in the "
+             "league.",
+             "Grant over Logan · Wk 14 · +0.84"),
+            ("Highest Score of the Season",
+             "John's 172.72 in Week 5, on a 138.3 projection. He led the league "
+             "with three weekly-high scores, and that 172.72 is the best single "
+             "week of his career.",
+             "John · Wk 5 · 172.72"),
+            ("Lowest Score — in the Worst Game of the Year",
+             "Kaleb's 62.74 in Week 8 is the floor of the season, and it "
+             "happened in the same game as Leif's 64.66: 127.40 combined, the "
+             "lowest-scoring game of 2026 by 21.8 points. Leif's 64.66 is also "
+             "the fewest points anyone scored in a win.",
+             "Kaleb 62.74 · Leif 64.66 · Wk 8"),
+            ("Biggest Week-to-Week Swing",
+             "Leif, 82.82 in Week 4 to 164.30 in Week 5 — an 81.48-point jump, "
+             "the largest move in either direction. The steepest fall was "
+             "John's: 159.46 in Week 1 down to 81.72 in Week 2, −77.74.",
+             "Leif · Wk 4 → Wk 5 · +81.48"),
+            ("The Variance Trophy",
+             "Leif played in the widest game of the season (lost by 80.16), the "
+             "second-widest (won by 77.16) and the tightest (lost by 0.28). "
+             "Highest week-to-week standard deviation in the league at 27.62, "
+             "widest range at 99.64 points between his 164.30 and his 64.66. "
+             "He is 8-6 and the 5 seed, and nobody — Leif included — knows "
+             "which team shows up Saturday.",
+             "Leif Engen · Joey Lunchbox"),
+            ("Most Points in a Loss",
+             "Christian's 152.88 in Week 14 lost to CJ's 162.38 — 315.26 "
+             "combined, the highest-scoring game of the season, and the last "
+             "thing either of them did before being drawn against each other "
+             "again this round.",
+             "Christian · Wk 14 · 152.88"),
+            ("Best and Worst Against the Number",
+             "CJ's 166.40 on a 109.70 projection in Week 12 beat the number by "
+             "56.70, the biggest overshoot of the year. The worst miss was "
+             "Peter's Week 6: 69.78 on a 118.90 projection, −49.12.",
+             "CJ +56.70 · Peter −49.12"),
+        ],
+        "trades": {
+            "title": "Eleven Trades, One Robbery",
+            "lead": "The 2026 ledger holds eleven trades — every one dated "
+                    "between September 24 and December 2, 2026, so that is the "
+                    "entire season and nothing borrowed from an earlier one. "
+                    "Logan and Noah were in four apiece. Kaleb and Christian "
+                    "never made one, and they are seeds 2 and 6.",
+            # (effective week, owners, who got what, production since)
+            "rows": [
+                ("3", "Mitchell ↔ Peter",
+                 "Mitchell: Dak Prescott, Jordan Mason · Peter: Josh Jacobs, Chris Brooks",
+                 "Mitchell 288.6 — Peter 43.8"),
+                ("4", "Noah ↔ Leif",
+                 "Noah: Patrick Mahomes · Leif: Mike Evans",
+                 "Leif 92.3 — Noah 27.5"),
+                ("5", "Isaac ↔ Logan",
+                 "Isaac: Saquon Barkley, J.K. Dobbins · Logan: Jaylen Warren, DK Metcalf",
+                 "Isaac 132.3 — Logan 98.6"),
+                ("5", "CJ ↔ Grant",
+                 "CJ: Juwan Johnson · Grant: Quinshon Judkins",
+                 "Grant 68.5 — CJ 24.8"),
+                ("5", "CJ ↔ Logan",
+                 "CJ: Emanuel Wilson, Jalen Hurts, DK Metcalf · Logan: Joe Burrow, Zach Charbonnet",
+                 "Logan 297.9 — CJ 135.7"),
+                ("7", "Grant ↔ Noah",
+                 "Grant: Patrick Mahomes · Noah: Jaylen Waddle",
+                 "Grant 142.6 — Noah 66.6"),
+                ("10", "Peter ↔ John",
+                 "Peter: Brock Bowers · John: Tee Higgins",
+                 "John 31.5 — Peter 12.3"),
+                ("11", "Noah ↔ Adam",
+                 "Noah: Antonio Williams, Sam LaPorta, Jayden Daniels · "
+                 "Adam: Colston Loveland, Mike Washington Jr.",
+                 "Noah 102.3 — Adam 23.3"),
+                ("12", "Peter ↔ Logan",
+                 "Peter: Jaylen Warren · Logan: Josh Jacobs",
+                 "Logan 28.8 — Peter 26.7"),
+                ("13", "Grant ↔ Logan",
+                 "Grant: Jeremiyah Love · Logan: Quinshon Judkins",
+                 "Logan 10.4 — Grant 0.0"),
+                ("13", "Noah ↔ John",
+                 "Noah: Kyren Williams · John: Garrett Wilson",
+                 "John 9.6 — Noah 6.0"),
+            ],
+            # Same shape as TRADES' deal cards: (label, owners, gets, grades, take)
+            "deals": [
+                ("The One Everybody Mocked", "Mitchell ↔ Peter · Week 3",
+                 [("Mitchell", "Dak Prescott, Jordan Mason"),
+                  ("Peter", "Josh Jacobs, Chris Brooks")],
+                 [("Mitchell", "A+"), ("Peter", "F")],
+                 "The league's trade ledger graded this one EVEN — 1.3 points of "
+                 "value apart, the tightest valuation of the year. Then it "
+                 "became the most lopsided outcome of the season by a distance: "
+                 "Dak Prescott scored 227.0 for Mitchell, every point of it out "
+                 "of the starting lineup, Jordan Mason added 61.6, and "
+                 "Mitchell's side came out at 288.6. Peter got 43.8 out of Josh Jacobs before "
+                 "trading him away again, and Chris Brooks never showed up in a "
+                 "single weekly roster snapshot after the deal. Mitchell by "
+                 "244.8 points of production. Both of them missed the playoffs "
+                 "anyway, which is the most Players League ending available."),
+                ("The Robbery We Graded Backwards", "CJ ↔ Logan · Week 5",
+                 [("CJ", "Emanuel Wilson, Jalen Hurts, DK Metcalf"),
+                  ("Logan", "Joe Burrow, Zach Charbonnet")],
+                 [("Logan", "A"), ("CJ", "D")],
+                 "Read the Week 5 outline back: this show handed CJ an A and "
+                 "Logan a D on this trade, and called CJ the winner of the "
+                 "whole day. The ledger had it the other way — ROBBERY, 55.7 "
+                 "points of value to Logan — and the ledger was right. Joe "
+                 "Burrow produced 219.6 for Logan with every point in the "
+                 "starting lineup, Zach Charbonnet added 78.3, and Logan's side "
+                 "finished at 297.9 against CJ's 135.7. Jalen Hurts lasted two "
+                 "weeks on CJ's roster before disappearing from the snapshots "
+                 "entirely. Logan by 162.2. We were wrong on air; the tape says "
+                 "so."),
+                ("The Four-Hour DK Metcalf", "Isaac ↔ Logan · Week 5",
+                 [("Isaac", "Saquon Barkley, J.K. Dobbins"),
+                  ("Logan", "Jaylen Warren, DK Metcalf")],
+                 [("Isaac", "B+"), ("Logan", "C−")],
+                 "Graded a CLEAR WIN for Logan on value, 21.1 points apart, and "
+                 "this show gave Isaac an A− and Logan a C. Isaac won it: "
+                 "Barkley's 79.8 and Dobbins' 52.5 add to 132.3, while Logan "
+                 "flipped DK Metcalf to CJ the same afternoon — so of the two "
+                 "players Logan acquired here, Metcalf produced exactly 0.0 for "
+                 "him and the entire return is Jaylen Warren's 98.6 over seven "
+                 "weeks. Isaac by 33.7, and the headline piece of a CLEAR WIN "
+                 "never scored a point for the man who won it."),
+            ],
+        },
+        "race": [
+            "Final seeds: 1 Adam (10-4), 2 Kaleb (10-4), 3 CJ (9-5), 4 John "
+            "(8-6), 5 Leif (8-6), 6 Christian (7-7), 7 Grant (7-7). Seven get "
+            "in, the 1 seed gets the bye, and ties break on record then points "
+            "for — which is the only reason Adam's 10-4 sits above Kaleb's "
+            "identical 10-4: 1,890.5 points for against 1,531.3.",
+            "Christian is the #1 team on the power board and the 6 seed. "
+            "League-best all-play record at 106-48 (68.8%), second-most points "
+            "at 1,823.3, and the highest floor in the league at 103.14 — only "
+            "Isaac bounced around less week to week, 15.97 to Christian's 17.27 "
+            "standard deviation. And a 7-7 record, because his luck rating of "
+            "−2.6 is dead last of twelve. He has to go through CJ to prove a "
+            "point he has been making since September.",
+            "Kaleb is the 2 seed at 10-4 on 1,531.3 points for — tenth of "
+            "twelve, and the fewest of any team in the field. All-play 69-85 "
+            "(44.8%), luck +3.7 (best in the league), three of the season's "
+            "fourteen weekly-low scores and none of the highs. Then he dropped "
+            "157.54 on Leif in Week 14, the best single week of his career — "
+            "and it still did not get him the bye, because Adam won too and "
+            "finished 359.2 points for ahead of him.",
+            "Logan is the best team that missed. Fourth-most points at 1,683.3, "
+            "all-play 86-68 (55.8%, fourth), a luck rating of −1.8 and a 6-8 "
+            "finish that came up 0.84 points short on the final Sunday. He also "
+            "made four of the season's eleven trades and won three of them on "
+            "production.",
+            "Peter started 4-0 and finished 6-8 — that is 2-8 across the last "
+            "ten weeks, with the fewest points in the league (1,431.0) and four "
+            "of the season's weekly-low scores. He owns the biggest blowout win "
+            "of the year and did not make the bracket.",
+            "Noah wears the Dress: 3-11, an all-play record of 46-108 (29.9%) "
+            "tied with Peter for last in the league, four weekly-low scores "
+            "including the 71.60 in Week 13, and an L5 to close the season.",
+        ],
+        "method": "Every number here is re-derived from the weekly result files "
+                  "in players-league/tools/data (2026-week-01 through "
+                  "2026-week-14) by verify_wk15.py. Trade production counts only "
+                  "the points a player scored while on the acquiring owner's "
+                  "roster, from the week the deal took effect onward; a deal's "
+                  "effective week is the first league week whose recap had not "
+                  "been generated yet when the trade posted. Standard deviation "
+                  "is the population figure over all 14 weekly scores.",
     },
 }
 
@@ -660,6 +871,7 @@ def page(V, week, season, deep=()):
               if cell(V, r, "C")]
     hotseat = [cell(V, r, "B") for r in range(15, 18) if cell(V, r, "B")]
     recap = RECAP.get(int(week))
+    season_recap = SEASON.get(int(week))
     trades = TRADES.get(int(week))
     drinks = BEACH_DRINKS.get(int(week))
     thankful = THANKFUL.get(int(week))
@@ -675,6 +887,17 @@ def page(V, week, season, deep=()):
                 break
         else:
             agenda.append((trades["title"], ""))
+    if season_recap:
+        # Same deal as the trades row above: the playoff tab already has a
+        # "Regular-Season Reckoning" row in its rundown, so rename it in place
+        # rather than appending a second one and letting the sheet keep saying
+        # where in the show it sits.
+        for i, (name, t) in enumerate(agenda):
+            if section_for(name) == "season":
+                agenda[i] = (season_recap["title"], t)
+                break
+        else:
+            agenda.append((season_recap["title"], ""))
     if drinks and agenda:
         agenda.append((drinks["title"] + " — all 12 teams", ""))
     totw_override = TEAM_OF_WEEK.get(int(week))
@@ -704,6 +927,8 @@ def page(V, week, season, deep=()):
 
     def nav_for(key):
         if key == "recap":   return [(recap["title"], "recap")] if recap else []
+        if key == "season":
+            return [(season_recap["title"], "season")] if season_recap else []
         if key == "trades":  return [(trades["title"], "trades")] if trades else []
         if key == "awards":  return [("Weekly Awards", "awards")] if awards else []
         if key == "totw":    return [("Team of the Week", "totw")] if totw_roster else []
@@ -811,6 +1036,44 @@ def page(V, week, season, deep=()):
             for n in recap["notes"]:
                 A(f'<li>{E(n)}</li>')
             A('</ul>')
+        A('</section>')
+
+    def emit_season():
+        if not season_recap: return
+        s = season_recap
+        A(f'<section id="season" class="card"><h2>{E(s["title"])}</h2>')
+        A(f'<p class="h2h">{E(s["lead"])}</p>')
+        A('<h4>The season in superlatives</h4><dl class="awards">')
+        for label, body, tag in s["marks"]:
+            A(f'<dt>{E(label)}</dt><dd>{E(body)}<span class="who">{E(tag)}</span></dd>')
+        A('</dl>')
+        t = s["trades"]
+        A(f'<h4>{E(t["title"])}</h4>')
+        A(f'<p class="h2h">{E(t["lead"])}</p>')
+        A('<table><thead><tr><th>Wk</th><th>Deal</th><th>Who got what</th>'
+          '<th>Production since</th></tr></thead><tbody>')
+        for wk, who, got, since in t["rows"]:
+            A(f'<tr><td>{E(wk)}</td><td>{E(who)}</td><td>{E(got)}</td>'
+              f'<td>{E(since)}</td></tr>')
+        A('</tbody></table>')
+        A('<h4>Three deals, re-graded with the season in hand</h4>')
+        for label, who, gets, grades, take in t["deals"]:
+            A('<div class="deal">')
+            A(f'<h4>{E(label)} <span class="dim">{E(who)}</span>'
+              + "".join(f'<span class="grade">{E(ow)} {E(g)}</span>'
+                        for ow, g in grades)
+              + '</h4>')
+            A('<ul class="gets">')
+            for ow, players in gets:
+                A(f'<li><b>{E(ow)} got</b> {E(players)}</li>')
+            A('</ul>')
+            A(f'<p>{E(take)}</p>')
+            A('</div>')
+        A('<h4>How that left the bracket</h4><ul class="over">')
+        for line in s["race"]:
+            A(f'<li>{E(line)}</li>')
+        A('</ul>')
+        A(f'<p class="h2h"><b>Showing the work</b> {E(s["method"])}</p>')
         A('</section>')
 
     def emit_trades():
@@ -922,7 +1185,8 @@ def page(V, week, season, deep=()):
               f'<dd>{E(note)}<span class="who">{E(team)} · {E(owner)}</span></dd>')
         A('</dl></section>')
 
-    emit = {"recap": emit_recap, "awards": emit_awards, "trades": emit_trades,
+    emit = {"recap": emit_recap, "season": emit_season,
+            "awards": emit_awards, "trades": emit_trades,
             "hotseat": emit_hotseat, "totw": emit_totw,
             "matchups": emit_matchups, "drinks": emit_drinks}
     for key in order:
